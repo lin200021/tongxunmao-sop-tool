@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通讯猫客服话术助手</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--primary-light:#dbeafe;--secondary:#f59e0b;--success:#10b981;--danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--shadow-sm:0 1px 2px rgba(0,0,0,0.05);--shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px rgba(0,0,0,0.06);--shadow-md:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -1px rgba(0,0,0,0.06);--shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -2px rgba(0,0,0,0.05);--radius-sm:6px;--radius:8px;--radius-md:12px;--radius-lg:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:var(--gray-100);color:var(--gray-800);line-height:1.6;min-height:100vh}
+.header{background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%);color:white;padding:16px 24px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-md)}
+.header-content{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:40px;height:40px;background:white;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-text{font-size:20px;font-weight:700}
+.logo-sub{font-size:12px;opacity:0.8;font-weight:400}
+.header-actions{display:flex;gap:12px;align-items:center}
+.search-box{position:relative}
+.search-box input{padding:8px 16px 8px 36px;border:none;border-radius:var(--radius-lg);background:rgba(255,255,255,0.2);color:white;width:280px;font-size:14px;outline:none;transition:all 0.2s}
+.search-box input::placeholder{color:rgba(255,255,255,0.6)}
+.search-box input:focus{background:rgba(255,255,255,0.3);width:320px}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:0.6}
+.main-container{max-width:1400px;margin:0 auto;display:flex;min-height:calc(100vh - 72px)}
+.sidebar{width:260px;background:white;border-right:1px solid var(--gray-200);padding:16px 0;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto}
+.nav-section{margin-bottom:8px}
+.nav-section-title{padding:8px 20px;font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.5px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all 0.2s;border-left:3px solid transparent;font-size:14px;color:var(--gray-600)}
+.nav-item:hover{background:var(--gray-50);color:var(--primary)}
+.nav-item.active{background:var(--primary-light);color:var(--primary);border-left-color:var(--primary);font-weight:600}
+.nav-item svg{flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--primary-light);color:var(--primary);font-size:11px;padding:2px 8px;border-radius:var(--radius-lg);font-weight:600}
+.content{flex:1;padding:24px;overflow-y:auto}
+.page-title{font-size:24px;font-weight:700;color:var(--gray-900);margin-bottom:4px}
+.page-desc{color:var(--gray-500);font-size:14px;margin-bottom:24px}
+.card{background:white;border-radius:var(--radius-md);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:16px;font-weight:600;color:var(--gray-800);display:flex;align-items:center;gap:8px}
+.card-body{padding:20px}
+.flow-container{display:flex;flex-direction:column;gap:0}
+.flow-step{display:flex;gap:16px;position:relative;padding-bottom:24px}
+.flow-step:last-child{padding-bottom:0}
+.flow-step:not(:last-child)::after{content:'';position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--gray-200)}
+.flow-step.completed::after{background:var(--success)}
+.flow-step-number{width:40px;height:40px;border-radius:50%;background:var(--gray-100);border:2px solid var(--gray-300);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--gray-500);flex-shrink:0;z-index:1}
+.flow-step.completed .flow-step-number{background:var(--success);border-color:var(--success);color:white}
+.flow-step.active .flow-step-number{background:var(--primary);border-color:var(--primary);color:white;box-shadow:0 0 0 4px var(--primary-light)}
+.flow-step-content{flex:1;background:var(--gray-50);border-radius:var(--radius);padding:16px;border:1px solid var(--gray-200)}
+.flow-step-title{font-weight:600;font-size:15px;color:var(--gray-800);margin-bottom:4px}
+.flow-step-desc{font-size:13px;color:var(--gray-500);margin-bottom:12px}
+.flow-step-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all 0.2s;text-decoration:none}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{background:var(--gray-100);color:var(--gray-700);border:1px solid var(--gray-200)}
+.btn-secondary:hover{background:var(--gray-200)}
+.btn-success{background:var(--success);color:white}
+.btn-success:hover{background:#059669}
+.btn-sm{padding:5px 12px;font-size:12px}
+.script-card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius);padding:16px;margin-bottom:12px;transition:all 0.2s}
+.script-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+.script-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.script-title{font-weight:600;font-size:15px;color:var(--gray-800)}
+.script-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{padding:3px 10px;border-radius:var(--radius-lg);font-size:11px;font-weight:500}
+.tag-primary{background:var(--primary-light);color:var(--primary)}
+.tag-success{background:#d1fae5;color:var(--success)}
+.tag-warning{background:#fef3c7;color:#92400e}
+.tag-danger{background:#fee2e2;color:var(--danger)}
+.tag-info{background:#dbeafe;color:var(--info)}
+.script-content{background:#f8fafc;border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px;font-size:14px;line-height:1.8;color:var(--gray-700);white-space:pre-wrap;margin-bottom:12px}
+.script-actions{display:flex;gap:8px;justify-content:flex-end}
+.tabs{display:flex;gap:4px;background:var(--gray-100);padding:4px;border-radius:var(--radius);margin-bottom:20px}
+.tab{padding:8px 16px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--gray-600);transition:all 0.2s}
+.tab:hover{color:var(--gray-800)}
+.tab.active{background:white;color:var(--primary);box-shadow:var(--shadow-sm)}
+.accordion{border:1px solid var(--gray-200);border-radius:var(--radius);overflow:hidden}
+.accordion-item{border-bottom:1px solid var(--gray-200)}
+.accordion-item:last-child{border-bottom:none}
+.accordion-header{padding:14px 18px;background:white;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background 0.2s}
+.accordion-header:hover{background:var(--gray-50)}
+.accordion-header-left{display:flex;align-items:center;gap:12px}
+.accordion-icon{width:32px;height:32px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:14px}
+.accordion-title{font-weight:600;font-size:14px}
+.accordion-subtitle{font-size:12px;color:var(--gray-500)}
+.accordion-arrow{transition:transform 0.2s;color:var(--gray-400)}
+.accordion-item.open .accordion-arrow{transform:rotate(180deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height 0.3s ease;background:var(--gray-50)}
+.accordion-item.open .accordion-body{max-height:2000px}
+.accordion-content{padding:16px 18px}
+.script-options{display:flex;flex-direction:column;gap:12px}
+.script-option{background:white;border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px}
+.script-option-label{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600;font-size:13px;color:var(--gray-700)}
+.script-option-label .badge{padding:2px 8px;border-radius:var(--radius-sm);font-size:11px}
+.badge-recommended{background:#d1fae5;color:#065f46}
+.badge-alternative{background:#dbeafe;color:#1e40af}
+.badge-emergency{background:#fee2e2;color:#991b1b}
+.script-option-text{font-size:14px;line-height:1.8;color:var(--gray-700);white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--gray-100)}
+.script-option-meta{display:flex;gap:12px;margin-top:10px;font-size:12px;color:var(--gray-500)}
+.script-option-meta span{display:flex;align-items:center;gap:4px}
+.warning-box{background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--radius);padding:14px;margin-top:12px}
+.warning-box-title{font-weight:600;color:#92400e;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.warning-box ul{margin:0;padding-left:20px;font-size:13px;color:#78350f}
+.warning-box li{margin-bottom:4px}
+.tips-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--radius);padding:14px;margin-top:12px}
+.tips-box-title{font-weight:600;color:#1e40af;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.tips-box ul{margin:0;padding-left:20px;font-size:13px;color:#1e3a5f}
+.tips-box li{margin-bottom:4px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--gray-800);color:white;padding:12px 20px;border-radius:var(--radius);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);z-index:1000;opacity:0;transform:translateY(20px);transition:all 0.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.quick-reply-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.quick-reply-card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px;cursor:pointer;transition:all 0.2s}
+.quick-reply-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+.quick-reply-title{font-weight:600;font-size:14px;color:var(--gray-800);margin-bottom:6px}
+.quick-reply-text{font-size:13px;color:var(--gray-600);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.checklist{display:flex;flex-direction:column;gap:8px}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:white;border-radius:var(--radius);border:1px solid var(--gray-200);cursor:pointer;transition:all 0.2s}
+.checklist-item:hover{border-color:var(--primary)}
+.checklist-item.checked{background:#f0fdf4;border-color:var(--success)}
+.checklist-checkbox{width:20px;height:20px;border:2px solid var(--gray-300);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.checklist-item.checked .checklist-checkbox{background:var(--success);border-color:var(--success)}
+.checklist-text{font-size:14px;color:var(--gray-700)}
+.checklist-item.checked .checklist-text{color:var(--success);text-decoration:line-through}
+.checklist-importance{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:var(--radius-sm);flex-shrink:0}
+.importance-high{background:#fee2e2;color:var(--danger)}
+.importance-medium{background:#fef3c7;color:#92400e}
+.search-results{margin-top:16px}
+.search-result-item{padding:12px 16px;border-bottom:1px solid var(--gray-100);cursor:pointer;transition:background 0.2s}
+.search-result-item:hover{background:var(--gray-50)}
+.search-result-title{font-weight:600;font-size:14px;color:var(--gray-800);margin-bottom:4px}
+.search-result-desc{font-size:13px;color:var(--gray-500)}
+@media(max-width:1024px){.sidebar{display:none}.search-box input{width:180px}.search-box input:focus{width:200px}}
+@media(max-width:768px){.header-content{flex-wrap:wrap;gap:12px}.content{padding:16px}.quick-reply-grid{grid-template-columns:1fr}}
+.section{display:none}
+.section.active{display:block}
+.stage-brand{background:#ede9fe;color:#5b21b6}
+.stage-inquiry{background:#dbeafe;color:#1e40af}
+.stage-price{background:#fef3c7;color:#92400e}
+.stage-deal{background:#d1fae5;color:#065f46}
+.stage-after{background:#fce7f3;color:#9d174d}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gray-400)}
+.empty-state{text-align:center;padding:48px 24px;color:var(--gray-400)}
+.empty-state svg{margin-bottom:16px;opacity:0.5}
+.empty-state-title{font-size:16px;font-weight:600;color:var(--gray-600);margin-bottom:8px}
+.progress-bar{height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-top:8px}
+.progress-bar-fill{height:100%;background:var(--success);border-radius:3px;transition:width 0.3s}
+/* TXM_PRACTICAL_CSS_START — 仅新增样式，原样式保留 */
+.psop-entry{margin:0 0 18px;padding:16px 18px;border:1px solid #93c5fd;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#f8fbff);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.psop-entry strong{display:block;color:#1e40af;font-size:15px;margin-bottom:3px}
+.psop-entry span{color:#52617a;font-size:12px}
+.psop-hero{position:relative;overflow:hidden;padding:24px;border-radius:18px;background:linear-gradient(135deg,#102a56,#1767d4);color:white;box-shadow:var(--shadow-md);margin-bottom:18px}
+.psop-hero:after{content:'';position:absolute;width:180px;height:180px;border:28px solid rgba(255,255,255,.08);border-radius:50%;right:-65px;top:-85px}
+.psop-hero-kicker{color:#bfdbfe;font-size:11px;font-weight:800;letter-spacing:.12em}
+.psop-hero h2{font-size:25px;line-height:1.3;margin:5px 0 8px;position:relative;z-index:1}
+.psop-hero p{font-size:13px;color:rgba(255,255,255,.78);max-width:760px;position:relative;z-index:1}
+.psop-rule-strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;position:relative;z-index:1}
+.psop-rule-pill{padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);font-size:11px}
+.psop-alert{padding:13px 15px;border-radius:12px;margin:0 0 16px;border:1px solid #f1d08b;background:#fff8e7;color:#754400;font-size:13px}
+.psop-alert strong{color:#9a5700}
+.psop-flowline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.psop-flow-chip{padding:11px 9px;border:1px solid var(--gray-200);border-radius:11px;background:#fff;color:#4b5563;font-size:12px;font-weight:600;text-align:center;cursor:pointer;transition:.18s}
+.psop-flow-chip:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
+.psop-flow-chip.done{border-color:#86efac;background:#f0fdf4;color:#087f5b}
+.psop-flow-chip.current{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8;box-shadow:0 0 0 2px #dbeafe}
+.psop-flow-chip small{display:block;margin-bottom:2px;opacity:.68;font-size:10px}
+.psop-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-bottom:18px}
+.psop-panel{background:#fff;border:1px solid var(--gray-200);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.psop-panel-head{padding:14px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.psop-panel-title{font-size:14px;font-weight:700;color:var(--gray-800)}
+.psop-panel-body{padding:16px}
+.psop-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.psop-field{display:flex;flex-direction:column;gap:5px}
+.psop-field.wide{grid-column:span 2}
+.psop-field label{font-size:11px;font-weight:700;color:var(--gray-600)}
+.psop-field input,.psop-field select{width:100%;height:39px;padding:0 10px;border:1px solid var(--gray-300);border-radius:9px;background:#fff;color:var(--gray-800);outline:none}
+.psop-field input:focus,.psop-field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.psop-field-note{min-height:15px;font-size:10px;color:var(--gray-500)}
+.psop-field-note.warn{color:#b45309;font-weight:700}
+.psop-field-note.danger{color:#b91c1c;font-weight:700}
+.psop-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.psop-money-item{padding:12px;border:1px solid #dbeafe;border-radius:11px;background:#f8fbff}
+.psop-money-item span{display:block;color:var(--gray-500);font-size:10px}
+.psop-money-item strong{display:block;margin-top:3px;color:#173b72;font-size:19px}
+.psop-formula{padding:9px 11px;border-radius:9px;background:var(--gray-50);border:1px solid var(--gray-200);font-size:12px;color:var(--gray-600);margin-bottom:10px}
+.psop-template-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.psop-mini-tab{border:1px solid var(--gray-200);background:#fff;color:var(--gray-600);padding:6px 9px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer}
+.psop-mini-tab.active{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+.psop-template{min-height:172px;max-height:260px;overflow:auto;padding:12px;border:1px solid var(--gray-200);border-radius:10px;background:#f8fafc;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.75;color:var(--gray-700)}
+.psop-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.psop-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 2px 11px}
+.psop-section-title h3{font-size:18px;color:var(--gray-900);margin:0}
+.psop-section-title p{font-size:12px;color:var(--gray-500);margin:0}
+.psop-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.psop-filter{padding:7px 11px;border:1px solid var(--gray-200);border-radius:99px;background:white;color:var(--gray-600);font-size:11px;font-weight:600;cursor:pointer}
+.psop-filter.active{border-color:var(--primary);background:var(--primary);color:white}
+.psop-scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.psop-scenario{margin:0;height:100%}
+.psop-scenario.hidden{display:none}
+.psop-stage{font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;background:#eaf2ff;color:#1d4ed8}
+.psop-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.psop-rule-card{padding:15px;border:1px solid var(--gray-200);border-radius:12px;background:#fff}
+.psop-rule-card h4{font-size:13px;margin:0 0 8px;color:var(--gray-800)}
+.psop-rule-card ul{margin:0;padding-left:18px;font-size:12px;color:var(--gray-600)}
+.psop-rule-card li+li{margin-top:5px}
+.psop-rule-card.confirmed{border-color:#86efac;background:#f6fff9}
+.psop-rule-card.confirmed h4{color:#087f5b}
+.psop-rule-card.warning{border-color:#fcd34d;background:#fffbeb}
+.psop-rule-card.warning h4{color:#92400e}
+.psop-raw-details{margin-top:14px;border:1px solid var(--gray-200);border-radius:12px;background:#fff;overflow:hidden}
+.psop-raw-details summary{padding:13px 15px;cursor:pointer;font-size:13px;font-weight:700;color:var(--gray-700);background:var(--gray-50)}
+.psop-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px}
+.psop-gallery a{display:block;border:1px solid var(--gray-200);border-radius:10px;overflow:hidden;background:#f8fafc;text-decoration:none}
+.psop-gallery img{display:block;width:100%;height:150px;object-fit:cover}
+.psop-gallery span{display:block;padding:7px 8px;color:var(--gray-600);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psop-progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:11px;color:var(--gray-500)}
+.psop-progress-track{flex:1;height:6px;border-radius:99px;background:var(--gray-200);overflow:hidden}
+.psop-progress-fill{height:100%;width:0;background:var(--success);transition:width .2s}
+@media(max-width:1100px){.psop-flowline{grid-template-columns:repeat(3,minmax(0,1fr))}.psop-grid{grid-template-columns:1fr}.psop-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.psop-flowline{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-form{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-scenario-grid,.psop-rules{grid-template-columns:1fr}.psop-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-entry{align-items:flex-start;flex-direction:column}.psop-money{grid-template-columns:1fr}}
+@media(max-width:460px){.psop-form{grid-template-columns:1fr}.psop-field.wide{grid-column:span 1}.psop-flowline{grid-template-columns:1fr}.psop-gallery{grid-template-columns:1fr}}
+/* TXM_PRACTICAL_CSS_END */
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-content">
+<div class="logo">
+<div class="logo-icon">🐱</div>
+<div>
+<div class="logo-text">通讯猫客服话术助手</div>
+<div class="logo-sub">设备回收交易流程与话术一站式工具</div>
+</div>
+</div>
+<div class="header-actions">
+<div class="search-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<input type="text" id="globalSearch" placeholder="搜索话术、场景、关键词...">
+</div>
+</div>
+</div>
+</header>
+<div class="main-container">
+<aside class="sidebar">
+<!-- TXM_PRACTICAL_NAV_START — 新增入口，原导航保留 -->
+<div class="nav-section">
+<div class="nav-section-title">实战新增</div>
+<div class="nav-item" data-section="practical">
+<span style="width:18px;height:18px;border-radius:5px;background:#2563eb;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">实</span>
+实战 SOP 工作台
+<span class="nav-badge">新增</span>
+</div>
+</div>
+<!-- TXM_PRACTICAL_NAV_END -->
+<div class="nav-section">
+<div class="nav-section-title">交易流程</div>
+<div class="nav-item active" data-section="flow">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+回收交易全流程
+</div>
+<div class="nav-item" data-section="checklist">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+操作检查清单
+</div>
+<div class="nav-item" data-section="courier">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+快递员沟通
+</div>
+</div>
+<div class="nav-section">
+<div class="nav-section-title">客服话术</div>
+<div class="nav-item" data-section="scripts-brand">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+品牌人设期
+<span class="nav-badge">3</span>
+</div>
+<div class="nav-item" data-section="scripts-inquiry">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+客户问诊期
+<span class="nav-badge">8</span>
+</div>
+<div class="nav-item" data-section="scripts-price">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+机型估价期
+<span class="nav-badge">9</span>
+</div>
+<div class="nav-item" data-section="scripts-deal">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+交易促成期
+<span class="nav-badge">7</span>
+</div>
+<div class="nav-item" data-section="scripts-after">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+售后保障期
+<span class="nav-badge">7</span>
+</div>
+</div>
+<div class="nav-section">
+<div class="nav-section-title">快捷工具</div>
+<div class="nav-item" data-section="quick-replies">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+快捷回复汇总
+<span class="nav-badge">12</span>
+</div>
+<div class="nav-item" data-section="common-issues">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+常见问题应对
+<span class="nav-badge">6</span>
+</div>
+</div>
+</aside>
+<main class="content">
+<!-- TXM_PRACTICAL_SECTION_START — 原内容前新增，原内容不删改 -->
+<div class="section" id="section-practical">
+<div class="psop-hero">
+<div class="psop-hero-kicker">新增 · 实际工作顺序</div>
+<h2>先看现在要做什么，再复制对应话术</h2>
+<p>原工具里的所有流程、话术和注意事项完整保留。本页只把你补充的实战内容集中起来，并提供本单信息、预付款计算、内部模板和原始图片依据。</p>
+<div class="psop-rule-strip">
+<span class="psop-rule-pill">常规预付款 50%</span>
+<span class="psop-rule-pill">部分订单可 60%</span>
+<span class="psop-rule-pill">70% 必须特别申请</span>
+<span class="psop-rule-pill">全新机扣 300</span>
+<span class="psop-rule-pill">大内存扣 500</span>
+</div>
+</div>
+
+<div class="psop-alert"><strong>当前口径提醒：</strong>原工具中的历史话术仍原样保留；实际操作预付款通常为50%，部分订单可到60%，70%必须先特别申请并获批。流程以“先确认条款和资料 → 申请预付款 → 客户确认到账 → 再安排顺丰”为准。</div>
+
+<div class="psop-progress-row">
+<span id="practicalNow">当前：第1步 收集设备资料</span>
+<div class="psop-progress-track"><div class="psop-progress-fill" id="practicalProgressFill"></div></div>
+<span id="practicalProgressText">0/10</span>
+<button class="btn btn-secondary btn-sm" type="button" id="resetPracticalProgress">重置</button>
+</div>
+<div class="psop-flowline" id="practicalFlowline"></div>
+
+<div class="psop-grid">
+<div class="psop-panel">
+<div class="psop-panel-head"><div class="psop-panel-title">本单信息（填写一次，自动生成模板）</div><span class="tag tag-info">不保存证件资料</span></div>
+<div class="psop-panel-body">
+<div class="psop-form">
+<div class="psop-field"><label for="prStaff">回收人员</label><input id="prStaff" value="林元伟"></div>
+<div class="psop-field wide"><label for="prModel">型号</label><input id="prModel" placeholder="如：苹果17 Pro Max"></div>
+<div class="psop-field"><label for="prStorage">内存</label><input id="prStorage" placeholder="如：512G"></div>
+<div class="psop-field"><label for="prBattery">电池</label><input id="prBattery" placeholder="如：92%"></div>
+<div class="psop-field"><label for="prSerial">序列号</label><input id="prSerial" placeholder="填写序列号"></div>
+<div class="psop-field"><label for="prImei1">IMEI1</label><input id="prImei1" placeholder="填写IMEI1"></div>
+<div class="psop-field"><label for="prImei2">IMEI2</label><input id="prImei2" placeholder="没有可写无"></div>
+<div class="psop-field"><label for="prSf">顺丰单号</label><input id="prSf" placeholder="预约后填写"></div>
+<div class="psop-field"><label for="prQuote">报价（元）</label><input id="prQuote" type="number" min="0" step="0.01" placeholder="如：9300"></div>
+<div class="psop-field"><label for="prRate">预付款比例</label><select id="prRate"><option value="50" selected>50%（常规）</option><option value="60">60%（部分订单）</option><option value="70">70%（特别申请）</option></select><div class="psop-field-note" id="prRateNote">常规订单按50%执行</div></div>
+</div>
+<div class="psop-actions"><button class="btn btn-secondary btn-sm" type="button" id="prLoadExample">载入9300元/70%示例</button><button class="btn btn-secondary btn-sm" type="button" id="prClearOrder">清空本单</button></div>
+</div>
+</div>
+
+<div class="psop-panel">
+<div class="psop-panel-head"><div class="psop-panel-title">金额与直接可用模板</div><span class="tag tag-success">自动计算</span></div>
+<div class="psop-panel-body">
+<div class="psop-money"><div class="psop-money-item"><span>总报价</span><strong id="prTotalMoney">¥0</strong></div><div class="psop-money-item"><span>预付款</span><strong id="prPrepayMoney">¥0</strong></div><div class="psop-money-item"><span>无差异尾款</span><strong id="prBalanceMoney">¥0</strong></div></div>
+<div class="psop-formula" id="prFormula">报价 × 50% = 预付款</div>
+<div class="psop-template-tabs"><button class="psop-mini-tab active" type="button" data-pr-template="quality">质检查验</button><button class="psop-mini-tab" type="button" data-pr-template="payment">申请打款</button><button class="psop-mini-tab" type="button" data-pr-template="record">回收登记</button><button class="psop-mini-tab" type="button" data-pr-template="balance">尾款申请</button></div>
+<div class="psop-template" id="prTemplateOutput"></div>
+<div class="psop-actions"><button class="btn btn-primary btn-sm" type="button" id="copyPrTemplate">复制当前模板</button></div>
+</div>
+</div>
+</div>
+
+<div class="psop-section-title"><div><h3>实战场景话术</h3><p>按客户现在的情况筛选，原话不改写</p></div></div>
+<div class="psop-filters" id="practicalFilters">
+<button class="psop-filter active" type="button" data-pr-filter="all">全部</button>
+<button class="psop-filter" type="button" data-pr-filter="collect">索资料</button>
+<button class="psop-filter" type="button" data-pr-filter="price">报价议价</button>
+<button class="psop-filter" type="button" data-pr-filter="trust">信任顾虑</button>
+<button class="psop-filter" type="button" data-pr-filter="deal">成交付款</button>
+<button class="psop-filter" type="button" data-pr-filter="pickup">取件验机</button>
+</div>
+<div class="psop-scenario-grid" id="practicalScenarioGrid"></div>
+
+<div class="psop-section-title"><div><h3>机况与价格笔记</h3><p>仅展示已整理确认的文字内容</p></div></div>
+<div class="psop-rules">
+<div class="psop-rule-card confirmed"><h4>已确认的扣价规则</h4><ul><li><strong>全新机：扣300元</strong></li><li><strong>大内存：扣500元</strong></li><li>安卓全新机绝对不能拆封。</li><li>具体成交价格仍需质检员或负责人确认。</li></ul></div>
+<div class="psop-rule-card"><h4>外观分级笔记</h4><ul><li>靓机：边框无磕碰、无磨损划痕，屏幕不能有划痕。</li><li>小花：掉漆、小磕碰。</li><li>大花：明显划痕、后壳或后玻璃损伤等。</li><li>外爆、内爆需要单独判断，不直接套普通报价。</li></ul></div>
+<div class="psop-rule-card warning"><h4>电池与循环次数</h4><ul><li>高电：手写笔记标注95%–100%。</li><li>正常电：手写笔记标注85%–95%。</li><li>苹果充新机需查看循环次数。</li><li>手写加减价数字存在模糊处，必须找负责人确认。</li></ul></div>
+</div>
+</div>
+<!-- TXM_PRACTICAL_SECTION_END -->
+<div class="section active" id="section-flow">
+<h1 class="page-title">设备回收交易全流程</h1>
+<p class="page-desc">按照以下步骤完成每一笔回收交易，确保流程规范、无遗漏</p>
+<!-- TXM_PRACTICAL_ENTRY_START -->
+<div class="psop-entry"><div><strong>新增：按实际工作顺序查看实战 SOP</strong><span>原内容全部保留；新增了50%/60%/70%预付款规则、自动金额、实战截图话术和机况笔记。</span></div><button class="btn btn-primary" type="button" onclick="openPracticalSop()">打开实战 SOP</button></div>
+<!-- TXM_PRACTICAL_ENTRY_END -->
+<div class="card">
+<div class="card-body">
+<div class="flow-container" id="flowContainer"></div>
+</div>
+</div>
+</div>
+<div class="section" id="section-checklist">
+<h1 class="page-title">操作检查清单</h1>
+<p class="page-desc">交易过程中必须遵守的操作规范，逐项核对避免失误</p>
+<div class="card">
+<div class="card-header">
+<div class="card-title"><span style="color:var(--success)">✓</span> 必须做的事项</div>
+<div id="mustDoProgress"></div>
+</div>
+<div class="card-body">
+<div class="checklist" id="mustDoList"></div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="card-title"><span style="color:var(--danger)">✗</span> 禁止事项</div>
+</div>
+<div class="card-body">
+<div class="checklist" id="forbiddenList"></div>
+</div>
+</div>
+</div>
+<div class="section" id="section-courier">
+<h1 class="page-title">快递员沟通话术</h1>
+<p class="page-desc">与顺丰快递员沟通的标准话术，确保取件顺利</p>
+<div id="courierContent"></div>
+</div>
+<div class="section" id="section-scripts-brand">
+<h1 class="page-title">品牌人设期话术</h1>
+<p class="page-desc">建立品牌信任，让客户了解我们是谁、能为他带来什么价值</p>
+<div id="scriptsBrandContent"></div>
+</div>
+<div class="section" id="section-scripts-inquiry">
+<h1 class="page-title">客户问诊期话术</h1>
+<p class="page-desc">了解客户需求，获取设备信息，为精准报价做准备</p>
+<div id="scriptsInquiryContent"></div>
+</div>
+<div class="section" id="section-scripts-price">
+<h1 class="page-title">机型估价期话术</h1>
+<p class="page-desc">给出合理报价，应对价格异议，促成交易意向</p>
+<div id="scriptsPriceContent"></div>
+</div>
+<div class="section" id="section-scripts-deal">
+<h1 class="page-title">交易促成期话术</h1>
+<p class="page-desc">消除客户顾虑，确认交易细节，完成订单</p>
+<div id="scriptsDealContent"></div>
+</div>
+<div class="section" id="section-scripts-after">
+<h1 class="page-title">售后保障期话术</h1>
+<p class="page-desc">维护客户关系，处理售后问题，促进复购和推荐</p>
+<div id="scriptsAfterContent"></div>
+</div>
+<div class="section" id="section-quick-replies">
+<h1 class="page-title">快捷回复汇总</h1>
+<p class="page-desc">常用场景的快捷回复，一键复制使用</p>
+<div class="card">
+<div class="card-body">
+<div class="quick-reply-grid" id="quickReplyGrid"></div>
+</div>
+</div>
+</div>
+<div class="section" id="section-common-issues">
+<h1 class="page-title">常见问题应对</h1>
+<p class="page-desc">客户常见疑虑的标准应对方案</p>
+<div id="commonIssuesContent"></div>
+</div>
+<div class="section" id="section-search">
+<h1 class="page-title">搜索结果</h1>
+<p class="page-desc" id="searchDesc"></p>
+<div id="searchResults"></div>
+</div>
+</main>
+</div>
+<div class="toast" id="toast">已复制到剪贴板</div>
+<script>
+
+// ============ DATA ============
+
+const flowData = [
+    {
+        step: 1,
+        title: "核实客户信息 & 机况描述",
+        desc: "核实设备型号、IMEI、外观成色、功能状态，填写报价",
+        scripts: [
+            {
+                label: "标准话术",
+                badge: "recommended",
+                text: "您好！欢迎选择通讯猫回收服务！\n根据您提供的信息，机况描述如下：\n\n━━━━━━━━━━━━━━━━━━━━━\n📋 设备核实信息\n━━━━━━━━━━━━━━━━━━━━━\n• 设备型号：[填写型号]\n• IMEI码：[填写IMEI]\n• 外观成色：[填写成色]\n• 功能状态：[填写功能状态]\n• 报价金额：[填写报价]\n━━━━━━━━━━━━━━━━━━━━━\n\n@主管 请核实以上机况及报价是否有误。",
+                note: "信息填写完整后再发送"
+            },
+            {
+                label: "简洁版",
+                badge: "alternative",
+                text: "您好！设备信息核实如下：\n型号：[填写] | IMEI：[填写]\n成色：[填写] | 功能：[填写]\n报价：[填写]元\n\n@主管 请核实。",
+                note: "老客户或熟悉流程的客户可用"
+            }
+        ],
+        warnings: ["必须等主管核实后才能进入下一步", "信息必须完整准确"]
+    },
+    {
+        step: 2,
+        title: "主管核实报价",
+        desc: "等待主管确认机况描述及报价无误",
+        scripts: [
+            {
+                label: "主管确认后话术",
+                badge: "recommended",
+                text: "✅ 主管已核实完毕\n\n经核实，上述机况描述及报价【无误】，可以进入下一步交易流程。\n\n接下来我将为您说明交易注意事项，请仔细阅读。",
+                note: "必须得到主管确认后才能发送"
+            }
+        ],
+        warnings: ["严禁未经主管确认擅自报价", "主管确认是强制步骤"]
+    },
+    {
+        step: 3,
+        title: "发送法律声明",
+        desc: "必须完整发送法律声明，客户必须回复确认",
+        scripts: [
+            {
+                label: "法律声明（必须完整发送）",
+                badge: "recommended",
+                text: "━━━━━━━━━━━━━━━━━━━━━\n⚖️ 法律声明与责任条款\n━━━━━━━━━━━━━━━━━━━━━\n\n请您仔细阅读以下条款，确认无误后回复确认：\n\n【设备来源合法性声明】\n您所出售的设备必须保证：\n✓ 来源合法，为您本人所有或有权处置\n✓ 无权属纠纷、无抵押、无查封\n✓ 非赃机、非假机、非组装翻新机\n✓ 设备实际情况与申报信息完全相符\n\n【违约责任】\n如存在以下情况，我方将：\n✗ 货不对板（实际机况与描述严重不符）\n✗ 拒不寄件（打款后拒绝配合取件）\n✗ 售卖假机、赃机等违法设备\n\n【确认回复】\n请您复制以下文字回复：\n\n\"本人已阅读并同意遵守全部条款，确认所售设备来源合法、信息真实，如有虚假愿承担一切法律责任。\"",
+                note: "⚠️ 必须完整发送，客户必须回复确认"
+            }
+        ],
+        warnings: ["法律声明不可跳过", "必须收到客户确认回复", "保留客户确认记录"]
+    },
+    {
+        step: 4,
+        title: "身份核验",
+        desc: "收集身份证照片和购机凭证",
+        scripts: [
+            {
+                label: "标准话术",
+                badge: "recommended",
+                text: "━━━━━━━━━━━━━━━━━━━━━\n🆔 身份核验要求\n━━━━━━━━━━━━━━━━━━━━━\n\n根据公安部门规定，回收设备需核对身份信息，请您提供：\n\n📄 必需材料：\n1. 身份证正反面照片\n2. 购机凭证（发票/电子订单/付款截图等，至少一种）\n\n🔒 隐私保护提示：\n• 可在身份证照片上添加水印：\"仅限回收登记使用\"\n• 我们承诺严格保护您的个人信息，仅用于合规登记\n• 信息将加密存储，绝不外泄\n\n⚠️ 核验要求：\n• 身份证照片需清晰，四角完整，无遮挡\n• 证件号码、姓名、照片必须清晰可见",
+                note: "强调隐私保护，降低客户顾虑"
+            },
+            {
+                label: "客户不愿提供时",
+                badge: "alternative",
+                text: "完全理解您的顾虑，身份信息确实需要谨慎保护。\n\n【说明】\n• 这是公安部门对二手回收行业的合规要求\n• 目的是防止赃机流通，保护买卖双方的合法权益\n• 我们采用加密存储，严格保护隐私\n\n【隐私保护措施】\n• 您可以在身份证上加水印：\"仅限通讯猫回收登记使用\"\n• 信息仅用于合规登记，绝不用于其他用途\n• 交易完成后信息将被安全存档\n\n如果您实在不方便提供，我们也可以采用其他合规方式，请@主管协助处理。",
+                note: "解释合规要求，强调隐私保护"
+            }
+        ],
+        warnings: ["不接受遮挡/模糊的身份证照片", "必须核验身份证信息"]
+    },
+    {
+        step: 5,
+        title: "收集地址 & 预约顺丰",
+        desc: "获取取件地址、联系人、电话、方便时间",
+        scripts: [
+            {
+                label: "标准话术",
+                badge: "recommended",
+                text: "好的，现在为您预约顺丰上门取件。\n\n请您提供以下信息：\n📍 取件地址：______________\n👤 联系人：______________\n📞 联系电话：______________\n⏰ 方便取件时间：______________\n\n⚠️ 温馨提示：\n• 请确保地址准确，避免因地址错误导致取件延误\n• 快递员上门前会提前电话联系",
+                note: "地址信息必须完整准确"
+            }
+        ],
+        warnings: ["必须使用公司电话和姓名预约顺丰", "不得使用客户电话预约"]
+    },
+    {
+        step: 6,
+        title: "全新机特殊处理",
+        desc: "如客户卖全新机，需特殊处理",
+        scripts: [
+            {
+                label: "全新机说明",
+                badge: "recommended",
+                text: "【全新机回收注意事项】\n• 请勿拆封，保持原包装完整\n• 保留所有原装配件（充电器、数据线、耳机等）\n• 保留购买凭证原件",
+                note: "必须@主管要专用地址"
+            }
+        ],
+        warnings: ["全新机必须找主管要专用地址", "不得擅自更改公司收货地址"]
+    },
+    {
+        step: 7,
+        title: "预约成功通知",
+        desc: "告知客户顺丰已预约，提醒注意事项",
+        scripts: [
+            {
+                label: "标准话术",
+                badge: "recommended",
+                text: "✅ 顺丰预约已搞定～\n快递员上门时，咱们视频核对下设备信息哈。\n\n⚠️ 温馨提示\n1. 留意来电，快递员会提前沟通取件\n2. 整理好设备与配件，记得退出设备ID\n3. 提前恢复出厂设置，取出SIM卡\n4. 取件全程不用付费，请放心",
+                note: "信息填写完整"
+            }
+        ],
+        warnings: ["提醒客户退出ID和恢复出厂设置"]
+    },
+    {
+        step: 8,
+        title: "取件现场核实",
+        desc: "快递员到达后，完成四项核实",
+        scripts: [
+            {
+                label: "现场核实步骤",
+                badge: "recommended",
+                text: "━━━━━━━━━━━━━━━━━━━━━\n🔍 取件现场核实步骤\n━━━━━━━━━━━━━━━━━━━━━\n\n快递员到达后，回收人员务必完成以下核实：\n\n【第一步：核实快递员身份】\n✓ 确认是顺丰快递员（查看工牌/工作服）\n\n【第二步：设备信息核对】\n在快递员面前，共同核实：\n✓ 设备IMEI码与申报一致\n✓ 设备型号与申报一致\n✓ ID已退出，可正常激活\n\n【第三步：告知快递员注意事项】\n请向快递员说明：\n📢 \"此件为回收设备，未经我方允许请勿退回或取消。\"\n📢 \"正常包装即可，不需要保价服务。\"\n\n【第四步：确认取件】\n✓ 确认快递员已揽收",
+                note: "四项核实必须全部完成"
+            }
+        ],
+        warnings: ["必须核实IMEI码与机器一致", "必须核实ID已退出", "必须告知快递员未经允许不得退回"]
+    },
+    {
+        step: 9,
+        title: "索要收款码 & 安排打款",
+        desc: "确认揽收后，收集收款码安排打款",
+        scripts: [
+            {
+                label: "标准话术",
+                badge: "recommended",
+                text: "✅ 已确认揽收\n\n运单号：[填写运单号]\n请您关注顺丰公众号或小程序，输入手机尾号XXXX查看揽收状态。\n\n现在为您安排打款，请提供您的收款码。\n\n【收款码要求】\n• 微信收款码 或 支付宝收款码\n• 请确保收款码清晰完整\n• 确认收款账户为您本人名下\n\n请发送收款码，@财务 请安排打款。",
+                note: "必须确认是本人账户"
+            }
+        ],
+        warnings: ["必须收到揽收信息后才能打款", "不得在未收到揽收信息前打款"]
+    },
+    {
+        step: 10,
+        title: "交易完成汇总",
+        desc: "打款完成后，发送交易完成信息",
+        scripts: [
+            {
+                label: "交易完成模板",
+                badge: "recommended",
+                text: "━━━━━━━━━━━━━━━━━━━━━\n✅ 交易完成汇总\n━━━━━━━━━━━━━━━━━━━━━\n\n回收客服：[姓名]\n机型：[具体型号]\nIMEI：[IMEI码]\n顺丰单号：[运单号]\n\n💵 款项明细：\n• 预付款：[金额]元\n• 检测后尾款：[金额]元（如无差异）\n• 合计：[金额]元\n\n📌 后续说明：\n• 设备到达后我们将联系您进行视频开箱检测，全程在您的监督下\n• 如机况与描述一致，尾款将在检测完成后支付\n• 如有差异，我们会及时与您沟通\n\n感谢您的信任与支持！如有任何问题，请随时联系。\n━━━━━━━━━━━━━━━━━━━━━",
+                note: "必须按此模板格式发送"
+            }
+        ],
+        warnings: ["必须按模板格式发送", "信息必须完整准确"]
+    }
+];
+
+const checklistData = {
+    mustDo: [
+        { text: "必须核实IMEI码与机器一致", importance: "high", consequence: "可能导致收错机器" },
+        { text: "必须@主管核实报价", importance: "high", consequence: "报价错误造成损失" },
+        { text: "必须发送法律声明并收到客户确认回复", importance: "high", consequence: "法律风险" },
+        { text: "必须核验身份证信息（无遮挡）", importance: "high", consequence: "合规风险" },
+        { text: "必须使用公司电话和姓名预约顺丰", importance: "high", consequence: "无法追踪物流" },
+        { text: "必须告知快递员'未经允许不得退回'", importance: "high", consequence: "机器被退回" },
+        { text: "必须核实ID已退出", importance: "high", consequence: "机器无法使用" },
+        { text: "必须收到揽收信息后才能打款", importance: "high", consequence: "款已付货未收" },
+        { text: "必须按模板格式发送交易完成信息", importance: "medium", consequence: "信息不完整" },
+        { text: "全新机必须找主管要专用地址", importance: "high", consequence: "寄错地址" }
+    ],
+    forbidden: [
+        { text: "不得使用客户电话预约顺丰", importance: "high", consequence: "无法联系快递员" },
+        { text: "不得在未收到揽收信息前打款", importance: "high", consequence: "款已付货未收" },
+        { text: "不得接受遮挡/模糊的身份证照片", importance: "high", consequence: "无法核验身份" },
+        { text: "不得跳过法律声明环节", importance: "high", consequence: "法律风险" },
+        { text: "不得擅自更改公司收货地址（全新机除外）", importance: "high", consequence: "机器寄丢" },
+        { text: "不得接受来源不明的设备", importance: "high", consequence: "法律风险" },
+        { text: "不得私自承诺客户额外条件", importance: "medium", consequence: "无法兑现" },
+        { text: "不得泄露客户个人信息", importance: "high", consequence: "隐私泄露风险" }
+    ]
+};
+
+const courierData = [
+    {
+        scene: "顺丰抵达客户位置时",
+        target: "顺丰快递员",
+        scripts: [
+            {
+                label: "标准话术",
+                badge: "recommended",
+                text: '"您好，您到定位了对吧，我们是手机回收的，我现在把客户的号码报给您，您联系他\n\n麻烦您了，谢谢！"',
+                note: "强调4个关键点"
+            }
+        ]
+    },
+    {
+        scene: "取件时提醒",
+        target: "顺丰快递员（现场/电话）",
+        scripts: [
+            {
+                label: "标准话术",
+                badge: "recommended",
+                text: '"师傅您好，这个件是回收设备，有几点需要注意：\n1. 没有经过我们允许，请不要退回或取消\n2. 正常包装就行，不用过度包装\n3. 不需要保价\n4. 麻烦您核实一下IMEI码是否一致\n谢谢！"',
+                note: "简洁明了，重点突出"
+            },
+            {
+                label: "电话版",
+                badge: "alternative",
+                text: '"师傅您好，我是通讯猫回收的，有个件麻烦您取一下。这个件是回收设备，请注意：\n1. 未经允许不要退回\n2. 正常包装，不用保价\n3. 麻烦核实IMEI码\n客户电话是XXX，地址是XXX。谢谢！"',
+                note: "电话沟通时使用"
+            }
+        ]
+    }
+];
+
+const scriptsBrand = [
+    {
+        id: "P1-001",
+        scene: "开场白/自我介绍",
+        customerType: "所有用户",
+        psychology: "戒备心，让对方知道你是谁",
+        goal: "建立初步信任，介绍品牌和服务",
+        strategy: "我是谁+我正在做什么+我能给你带来什么价值",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "您好！我是通讯猫的官方回收顾问小芳。我们专注于手机数码回收与环保处理，总部在深圳，是源头回收商。顺丰上门取件，先付60%预付款，视频质检后付尾款。请问您最近有闲置的数码设备需要处理吗？",
+                note: "发送时机：添加好友后10-30分钟内"
+            },
+            {
+                label: "简洁版",
+                badge: "alternative",
+                text: "您好！我是通讯猫回收顾问小芳，专业做手机数码回收，顺丰上门，先付60%预付款，视频质检透明。您有闲置设备要卖吗？",
+                note: "客户忙碌时使用"
+            },
+            {
+                label: "朋友圈引流版",
+                badge: "alternative",
+                text: "亲，看到您关注了我们的回收服务～我是通讯猫官方顾问小芳，专门帮您处理闲置手机。我们源头直收，价格透明，先付60%预付款，全程视频质检。有任何问题随时问我！",
+                note: "从朋友圈或社群引流时使用"
+            }
+        ],
+        warnings: ["不要一上来就推销", "不要发送长段文字", "不要使用过于官方的语气"],
+        tips: ["表明真实身份", "强调总部直收（源头价格）", "突出预付款保障", "说明视频质检透明"]
+    },
+    {
+        id: "P1-002",
+        scene: "身份质疑",
+        customerType: "观望型用户",
+        psychology: "不确定是否是官方人员，担心遇到骗子或中介",
+        goal: "证明身份真实性，建立官方背书",
+        strategy: "品牌背书+资质证明+第三方认证",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，您的担心完全可以理解！通讯猫是工商注册的正规企业，总部在深圳，您可以在抖音、美团搜索\"通讯猫\"查看我们的官方认证账号。我们是源头回收商，没有中间商赚差价，所以价格更有优势。这是我的工牌照片[发送图片]。",
+                note: "素材准备：工牌照片、抖音/美团截图"
+            },
+            {
+                label: "引导自查版",
+                badge: "alternative",
+                text: "亲，您可以打开抖音搜索\"通讯猫\"，我们的官方账号有蓝V认证，粉丝XX万，您可以先看看我们的口碑评价。我们是正规企业，总部在深圳，欢迎随时核实。",
+                note: "让客户自主验证，增强信任"
+            },
+            {
+                label: "详细证明版",
+                badge: "alternative",
+                text: "亲，理解您的谨慎！以下是我们的资质证明：\n\n1. 营业执照：[发送截图]\n2. 抖音蓝V认证：[发送截图]\n3. 美团认证商家：[发送截图]\n4. 我的工牌：[发送照片]\n\n通讯猫是源头回收商，2000+线上连锁，正规注册企业。您也可以在天眼查/企查查搜索\"通讯猫\"核实。",
+                note: "客户仍有疑虑时使用"
+            }
+        ],
+        warnings: ["不要只说'我们是正规的'而没有证明", "不要催促客户相信", "不要贬低其他平台"],
+        tips: ["提供可验证的第三方信息", "强调源头直收的价格优势", "给客户自主验证的空间"]
+    },
+    {
+        id: "P1-003",
+        scene: "价格质疑-怕压价",
+        customerType: "比价用户",
+        psychology: "担心报价虚高，实际回收时被恶意压价，浪费时间",
+        goal: "消除价格顾虑，建立价格透明信任",
+        strategy: "承诺机制+过程透明+口碑背书",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，您的担心我特别理解！毕竟手机是贵重物品。我们通讯猫承诺：只要机况描述准确，绝不到手刀，按原价收！我们是源头回收商，没有中间环节，价格就是实价。而且我们采用视频质检，全程您都可以监督，每一项检测结果当场告知。不满意您可以随时取消，我们免费寄回。",
+                note: "素材准备：用户真实好评截图（带头像和日期）"
+            },
+            {
+                label: "对比说明版",
+                badge: "alternative",
+                text: "亲，有些小商家会先报高价吸引您，然后找各种理由压价。我们是源头直收，报价就是实价，不会玩套路。您可以看看其他用户的真实评价[发送截图]，都是到手价，没有隐藏费用。",
+                note: "配合好评截图使用"
+            },
+            {
+                label: "保障强调版",
+                badge: "alternative",
+                text: "亲，我们的保障机制是这样的：\n1. 先付60%预付款，您已经收到钱了\n2. 视频质检全程透明，您远程监督\n3. 如质检结果与描述一致，按原价收\n4. 如有差异，您可以取消交易，我们免费寄回\n\n所以您完全不用担心压价问题，主动权在您手里。",
+                note: "强调客户主动权"
+            }
+        ],
+        warnings: ["不要只说'不会压价'而没有保障机制", "不要攻击竞争对手", "不要回避问题"],
+        tips: ["给出具体承诺（机况准确=原价收）", "强调视频质检透明", "说明不满意可取消的保障"]
+    }
+];
+
+const scriptsInquiry = [
+    {
+        id: "P2-001",
+        scene: "询问品牌型号",
+        customerType: "有意向用户",
+        psychology: "准备出售，需要确认具体信息",
+        goal: "准确获取设备信息，为估价做准备",
+        strategy: "专业询问+引导描述+确认细节",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "好的亲，为了给您最准确的报价，麻烦告诉我：\n①手机品牌和具体型号（如iPhone 14 Pro Max）\n②机身内存（128G/256G/512G等）\n③销售版本（国行/港版/美版等）\n④外观成色（有无划痕、磕碰）\n⑤功能是否正常（摄像头、面容/指纹等）\n\n信息越详细，报价越准确哦~",
+                note: "关键：信息准确性直接影响后续报价和成交"
+            },
+            {
+                label: "简化版",
+                badge: "alternative",
+                text: "亲，麻烦发一下手机背面照片，我就能看到型号和内存了。然后简单描述一下成色和有没有修过，我给您报价。",
+                note: "客户嫌麻烦时使用"
+            },
+            {
+                label: "引导版",
+                badge: "alternative",
+                text: "亲，您可以在手机【设置-通用-关于本机】里看到型号和内存。或者直接把手机背面拍给我，型号都印在上面呢～",
+                note: "客户不知道怎么看型号时使用"
+            }
+        ],
+        warnings: ["不要一次性问太多问题", "不要用专业术语让客户困惑", "不要催促客户"],
+        tips: ["说明为什么要这些信息（为了准确报价）", "提供多种提供信息的方式（文字/图片）", "循序渐进，不要一次问完"]
+    },
+    {
+        id: "P2-002",
+        scene: "询问回收方式",
+        customerType: "有意向用户",
+        psychology: "关心如何回收，流程是怎样的",
+        goal: "说明顺丰邮寄回收流程，消除顾虑",
+        strategy: "流程说明+安全保障+预付款机制",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，我们统一采用顺丰邮寄到深圳总部回收。具体流程是：\n①顺丰快递员上门取件（免费包邮）\n②我们收到机器后视频连线质检\n③检测无误后支付尾款\n\n因为是邮寄回收，我们先支付60%的预付款（最高2000元）给您，收到机器检测没问题后再支付尾款。全程视频监督，安全有保障。",
+                note: "关键：预付款60%，最高2000元，统一邮寄到总部"
+            },
+            {
+                label: "时效说明版",
+                badge: "alternative",
+                text: "亲，顺丰一般1-2天就能到深圳总部，质检当天完成，整个流程2-3天就能拿到全款。而且我们先付60%预付款，您当天就能收到大部分款项。",
+                note: "客户关心时效时使用"
+            },
+            {
+                label: "安全保障版",
+                badge: "alternative",
+                text: "亲，我们的回收流程是这样的：\n\n📦 顺丰上门取件：免费包邮，快递员携带包装材料\n💰 先付60%预付款：最高2000元，当天到账\n🔍 视频连线质检：您远程监督，全程透明\n✅ 检测无误付尾款：如有差异可取消，免费寄回\n\n每一步都有保障，您完全不用担心。",
+                note: "客户担心安全时使用"
+            }
+        ],
+        warnings: ["不要隐瞒邮寄流程", "不要回避预付款比例问题", "不要夸大速度"],
+        tips: ["详细说明流程", "强调预付款保障（60%）", "承诺视频监督质检过程"]
+    },
+    {
+        id: "P2-003",
+        scene: "询问出售原因",
+        customerType: "有意向用户",
+        psychology: "可能有特殊原因需要出售（急用钱/换新机/闲置等）",
+        goal: "了解客户需求，提供针对性服务",
+        strategy: "倾听+理解+针对性方案",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，方便问一下您为什么要卖这部手机吗？是换了新机闲置了，还是急需资金周转？了解您的需求后，我可以给您推荐最合适的方案。如果是急用，我们可以优先安排顺丰上门取件；如果是想卖个好价，我可以帮您关注行情。",
+                note: "常见原因：换新机、急用钱、闲置清理、不喜欢了"
+            },
+            {
+                label: "换机场景版",
+                badge: "alternative",
+                text: "亲，如果是换了新机，旧机越早卖越保值。手机放久了电池损耗、成色下降都会影响价格，建议尽早出手。",
+                note: "客户表示换了新机时使用"
+            },
+            {
+                label: "急用钱场景版",
+                badge: "alternative",
+                text: "亲，理解您急需用钱。我们最快可以今天安排顺丰上门取件，取件时先付60%预付款，您当天就能收到钱。整个流程2-3天就能拿到全款。",
+                note: "客户表示急用钱时使用"
+            }
+        ],
+        warnings: ["不要追问隐私", "不要评判客户的原因", "不要把客户分类后区别对待"],
+        tips: ["真诚倾听", "根据原因提供针对性建议", "让客户感受到被理解和重视"]
+    }
+];
+
+const scriptsPrice = [
+    {
+        id: "P3-001",
+        scene: "索要外观照片",
+        customerType: "决策期用户",
+        psychology: "需要确认成色，给出准确报价",
+        goal: "获取设备外观信息，为精准报价做准备",
+        strategy: "指导拍摄+说明用途+强调准确",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，为了给您最准确的报价，麻烦您拍几张手机外观照片给我：\n①正面亮屏照（看屏幕显示）\n②背面整体照（看型号和成色）\n③边框四角特写（看磕碰划痕）\n④摄像头区域特写\n\n照片越详细，报价越准确，避免后续因为成色问题产生价格差异。",
+                note: "关键：照片质量直接影响报价准确性"
+            },
+            {
+                label: "简化版",
+                badge: "alternative",
+                text: "亲，麻烦拍一下手机正反面和四个角的照片，我看看成色给您报价。",
+                note: "客户嫌麻烦时使用"
+            },
+            {
+                label: "强调版",
+                badge: "alternative",
+                text: "亲，照片拍清楚一点哦，特别是屏幕和边框的划痕。这样我报价更准确，后续也不会因为成色问题有争议。对您来说也更公平～",
+                note: "客户之前被压价过，有顾虑时使用"
+            }
+        ],
+        warnings: ["不要一次性要求太多照片", "不要不说明拍照用途", "不要催促客户"],
+        tips: ["说明为什么要照片（为了准确报价）", "给出具体拍照指南", "强调准确报价对客户的好处"]
+    },
+    {
+        id: "P3-002",
+        scene: "给出报价",
+        customerType: "决策期用户",
+        psychology: "关心能卖多少钱，价格是否合理",
+        goal: "给出合理报价，解释定价依据",
+        strategy: "市场价报价+定价依据+对比参考",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，根据您提供的型号（XX）和成色（XX成新），今天平台回收价是XX元。这个价格是根据当前市场行情定的，我们每天更新价格。我们是源头回收商，没有中间环节，这个价格已经是很有竞争力的了。您可以对比一下其他平台，但建议您对比\"到手价\"，不要只看\"报价\"。",
+                note: "关键：报价要真实，宁可报实价也不虚高"
+            },
+            {
+                label: "详细版",
+                badge: "alternative",
+                text: "亲，您的iPhone 14 Pro Max 256G国行，成色9成新（轻微使用痕迹，无磕碰），今天回收价是5800元。\n\n定价依据：\n①该机今天市场批发价6200元\n②我们是源头直收，省去中间环节\n③参考了其他平台今天的报价（约5600-5700元），我们的价格更有优势。",
+                note: "客户要求解释定价时使用"
+            },
+            {
+                label: "功能问题版",
+                badge: "alternative",
+                text: "亲，根据您描述的情况，您的手机[具体问题]会影响回收价。正常情况下这台手机回收价是XX元，考虑到[问题]，我们的报价是XX元。具体价格要等质检确认，如果问题比描述的轻，价格会相应提高。",
+                note: "设备有功能问题时使用"
+            }
+        ],
+        warnings: ["不要虚报高价吸引客户", "不要不给定价依据", "不要催促客户接受"],
+        tips: ["给出具体价格", "说明定价逻辑（源头直收）", "引导关注'到手价'", "让客户感受到透明度"]
+    },
+    {
+        id: "P3-003",
+        scene: "价格异议-别家更高",
+        customerType: "价格敏感用户",
+        psychology: "收到了更高的报价，在犹豫选择哪家",
+        goal: "分析价格差异原因，引导理性选择",
+        strategy: "风险提示+口碑对比+决策引导",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，我理解您想卖个好价钱。但需要提醒您：部分商家会用\"虚报高价\"吸引客户，等手机寄过去再找各种理由压价（到手刀），最后实际到手可能比我们的报价还低。我们是源头直收，报价就是实价，只要机况描述准确，绝不到手刀。而且我们有60%预付款保障，视频质检全程透明。建议您对比\"到手价\"，而不是\"报价\"。",
+                note: "关键：引导客户关注'到手价'而非'报价'"
+            },
+            {
+                label: "数据对比版",
+                badge: "alternative",
+                text: "亲，如果别家报价只高50-100元，建议选靠谱的。到手刀一次可能少几百，得不偿失。而且我们没有中间环节，价格其实更有优势。",
+                note: "别家报价差距不大时使用"
+            },
+            {
+                label: "坦诚版",
+                badge: "alternative",
+                text: "亲，买卖自愿，如果您觉得别家更合适，您也可以选他们。但我建议您问清楚几个问题：\n① 是不是最终价格？会不会到手刀？\n② 付款方式是什么？先付还是后付？\n③ 有没有质检视频？透不透明？\n\n对比完您再做决定，我随时等您。",
+                note: "客户执意要对比时使用，保持自信"
+            }
+        ],
+        warnings: ["不要直接说对方是骗子", "不要贬低客户的选择", "不要强迫客户选我们"],
+        tips: ["客观分析高价背后的风险", "强调我们的保障机制（预付款+视频质检）", "引导关注'到手价'"]
+    },
+    {
+        id: "P3-004",
+        scene: "价格异议-直接说太低",
+        customerType: "价格敏感用户",
+        psychology: "客户直接表达价格太低，不满意",
+        goal: "重塑价值认知，提供解决方案",
+        strategy: "理解情绪+解释原因+提供选择+适度让步",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，我理解您觉得这个价不够高。说实话，这个报价是根据当前市场行情和机器实际成色定的。我们是源头直收，没有中间环节，这个价格已经是我们能给的很有竞争力的价格了。不过，如果您今天能确定交易，我可以向主管申请一下，看能否给您申请个老用户推荐红包（30-50元），这个需要走审批，我尽力帮您争取。您看今天能确定吗？",
+                note: "关键：让步要有条件（今天确定），且幅度有限（30-50元）"
+            },
+            {
+                label: "坦诚沟通版",
+                badge: "alternative",
+                text: "亲，实话跟您说，手机回收行业利润很薄，我们的报价基本就是底价了。您也可以去其他平台问问，如果他们的到手价比我们高，您选他们也是应该的。但我可以承诺，我们的报价就是实价，不会到手刀，而且有60%预付款保障。",
+                note: "建立坦诚形象，不卑不亢"
+            },
+            {
+                label: "配件加价版",
+                badge: "alternative",
+                text: "亲，如果您有原装盒子、充电器、数据线等配件，价格还能再高一点。另外如果您今天能确定，我可以申请个30-50元的红包。这些加起来可能比其他平台的报价更有优势。",
+                note: "客户有配件时使用"
+            }
+        ],
+        warnings: ["不要直接拒绝", "不要说'这已经很高了'", "不要与客户争辩"],
+        tips: ["理解客户的情绪", "坦诚说明定价机制", "给出有限让步空间（有条件）", "强调我们的优势（源头直收+预付款保障）"]
+    },
+    {
+        id: "P3-005",
+        scene: "价格异议-想再等等",
+        customerType: "观望型用户",
+        psychology: "觉得价格还能涨，想观望一下",
+        goal: "分析行情走势，给出专业建议",
+        strategy: "行情分析+保值建议+时机把握",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，手机是消耗品，放久了只会贬值。特别是电池，每多充放电一次健康度就下降一点，回收价也会受影响。根据近期行情，XX机型价格相对稳定，短期内大涨的可能性不大。如果您确实不急用，我可以帮您关注行情，价格有明显变化时通知您。但一般建议，确定要卖的话早卖早划算。",
+                note: "关键：给客户台阶下，保持长期联系"
+            },
+            {
+                label: "换新机场景版",
+                badge: "alternative",
+                text: "亲，如果是换新机，旧机越早卖越保值。新机发布后，旧机型通常会跌价5-10%。",
+                note: "客户表示换了新机时使用"
+            },
+            {
+                label: "行情关注版",
+                badge: "alternative",
+                text: "亲，理解您想观望的心情。我帮您备注一下，每周给您发一次行情。如果价格有明显上涨，我第一时间通知您。不过手机确实越放越贬值，建议您考虑清楚。",
+                note: "保持长期跟进"
+            }
+        ],
+        warnings: ["不要制造虚假恐慌", "不要强迫客户马上卖", "不要贬低客户的判断"],
+        tips: ["客观分析行情走势", "说明手机贬值规律", "提供行情关注服务", "尊重客户决策"]
+    },
+    {
+        id: "P3-006",
+        scene: "价格异议-能否加价",
+        customerType: "价格敏感用户",
+        psychology: "希望价格能再高一点",
+        goal: "解释定价机制，给出有限让步空间",
+        strategy: "解释成本+有限让步+附加价值",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，我们的报价已经是根据市场行情定的，作为源头回收商，利润空间很薄。不过如果您今天能确定交易，我可以向主管申请一下，看能否给您申请个老用户推荐红包（30-50元），这个需要走审批，我尽力帮您争取。或者，如果您的手机有原装盒子、充电器等配件，价格还能再高一点。",
+                note: "关键：让步要有条件（今天确定），且幅度有限"
+            },
+            {
+                label: "坦诚相告版",
+                badge: "alternative",
+                text: "亲，实话跟您说，我们的报价基本就是底价了。您也可以去其他平台问问，如果他们的到手价比我们高，您选他们也是应该的。但我可以承诺，我们的报价就是实价，不会到手刀，而且有60%预付款保障。",
+                note: "建立坦诚形象"
+            },
+            {
+                label: "价值强调版",
+                badge: "alternative",
+                text: "亲，价格确实很难再加了。但我们的服务价值在于：\n① 源头直收，没有中间环节\n② 60%预付款保障，资金安全\n③ 视频质检全程透明\n④ 不满意免费寄回\n\n综合考虑，我们的性价比还是很高的。",
+                note: "强调综合价值"
+            }
+        ],
+        warnings: ["不要直接拒绝", "不要虚假承诺可以加价", "不要贬低客户的议价能力"],
+        tips: ["坦诚说明定价机制", "给出有限的让步空间（红包/配件加价）", "强调附加价值（口碑/服务/保障）"]
+    },
+    {
+        id: "P3-007",
+        scene: "成色判定争议",
+        customerType: "决策期用户",
+        psychology: "客户认为成色比评估的好，不认可价格",
+        goal: "解释成色标准，协商解决方案",
+        strategy: "标准说明+协商空间+质检保障",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，我们的成色评估是基于行业标准的：\n99新=几乎无使用痕迹\n95新=轻微使用痕迹\n9成新=有明显划痕但无磕碰\n85新=有轻微磕碰\n\n如果您觉得评估有偏差，没关系，我们收到机器后视频连线质检，以实际检测结果为准。如果实际成色比照片好，价格会相应提高的。",
+                note: "关键：不要纠结于照片评估，引导到实际质检"
+            },
+            {
+                label: "举例说明版",
+                badge: "alternative",
+                text: "亲，比如屏幕划痕，在自然光下和灯光下看可能不一样。我们质检时会在标准光源下检查，确保公平公正。",
+                note: "解释评估差异原因"
+            }
+        ],
+        warnings: ["不要坚持己见", "不要质疑客户的判断", "不要因此放弃交易"],
+        tips: ["详细解释成色标准", "承诺以实际质检为准", "给出价格可上可下的承诺"]
+    },
+    {
+        id: "P3-008",
+        scene: "功能问题询问",
+        customerType: "决策期用户",
+        psychology: "设备有功能问题，担心不能回收或价格太低",
+        goal: "说明功能问题的影响，给出合理预期",
+        strategy: "问题评估+价格说明+解决方案",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，您说的XX问题（如面容识别失效/摄像头模糊等）确实会影响回收价格。具体影响程度需要质检时确认：如果是小问题，可能降价100-200元；如果是大问题，可能需要拆修，价格会降更多。但即使有问题，我们也能回收，只是价格会相应调整。您看是否接受这个预期？",
+                note: "关键：有问题也能收，但要提前管理客户预期"
+            },
+            {
+                label: "坦诚沟通版",
+                badge: "alternative",
+                text: "亲，有问题直说最好，我们可以提前评估。如果瞒着不说，质检时发现价格差异会更大。",
+                note: "鼓励客户如实描述"
+            }
+        ],
+        warnings: ["不要直接拒绝回收", "不要夸大降价幅度", "不要吓唬客户"],
+        tips: ["根据问题给出合理降价预期", "说明隐瞒问题的后果", "保持回收意愿"]
+    },
+    {
+        id: "P3-009",
+        scene: "与其他渠道对比（线下店/朋友）",
+        customerType: "价格敏感用户",
+        psychology: "客户说线下店或朋友给的价格更高",
+        goal: "分析不同渠道的优劣",
+        strategy: "渠道对比+风险分析+价值强调",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，线下店或朋友给的价格高，可能有几种情况：\n①线下店是中间商，收您的手机再卖给我们这种源头商，他们报价高可能是为了吸引您，但可能到手刀\n②朋友之间不好谈价格，而且后续有问题不好处理\n③我们是源头直收，没有中间环节，价格更透明，而且有60%预付款保障，视频质检全程透明，您更放心。",
+                note: "关键：保持自信但不强求，让客户自己做决定"
+            },
+            {
+                label: "建议版",
+                badge: "alternative",
+                text: "亲，如果您线下店的价格确实比我们高，您也可以选择他们。但我建议您问清楚：\n①是不是最终价格？\n②有没有其他费用？\n③付款方式是什么？",
+                note: "尊重客户选择权"
+            },
+            {
+                label: "自信版",
+                badge: "alternative",
+                text: "亲，买卖自愿，您去对比完全没问题。但我相信对比完之后您会回来找我的，因为我们的价格和服务确实更有优势。您对比完随时联系我～",
+                note: "展现自信"
+            }
+        ],
+        warnings: ["不要直接说对方不靠谱", "不要贬低客户的朋友", "不要强迫客户选我们"],
+        tips: ["客观分析不同渠道的优劣", "强调我们的优势（源头直收+预付款+视频质检）", "尊重客户选择权"]
+    }
+];
+
+const scriptsDeal = [
+    {
+        id: "P4-001",
+        scene: "确认交易-邮寄流程",
+        customerType: "确定意向用户",
+        psychology: "已接受报价，准备安排顺丰邮寄",
+        goal: "确认邮寄信息，说明流程",
+        strategy: "信息确认+流程说明+预付款安排",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "好的亲，我帮您安排顺丰上门取件。请确认：\n①取件地址\n②联系电话\n③方便取件的时间\n\n顺丰快递员会携带包装材料和收款设备上门，当面取件、当面支付60%预付款（最高2000元）。取件后1-2天内到达深圳总部完成质检，检测无误后支付尾款。",
+                note: "关键：预付款60%，最高2000元，统一邮寄到深圳总部"
+            },
+            {
+                label: "包装提醒版",
+                badge: "alternative",
+                text: "亲，顺丰会提供专业包装，您不需要自己打包。如果手机有原装盒子和配件，一起寄过来价格会更高哦。",
+                note: "提醒客户准备配件"
+            }
+        ],
+        warnings: ["不要不说清楚预付款比例", "不要隐瞒质检时间", "不要遗漏重要信息"],
+        tips: ["详细说明邮寄流程", "强调预付款保障（60%）", "提醒客户准备原装配件"]
+    },
+    {
+        id: "P4-002",
+        scene: "质检担忧-到手刀",
+        customerType: "确定意向用户",
+        psychology: "担心质检时找理由压价",
+        goal: "消除质检顾虑，说明质检标准",
+        strategy: "标准说明+透明承诺+取消保障",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，您放心，我们的质检标准是公开透明的。总部专业质检团队会按照统一标准检查：\n①外观成色（与照片对比）\n②功能测试（屏幕、摄像头、面容/指纹等）\n③拆修检测\n\n整个过程视频连线，您可以全程监督，每一项检测结果都会当场告知您。如果质检后价格与您预期不符，您可以选择取消交易，我们免费将手机寄回给您（包邮），不收取任何费用。",
+                note: "素材准备：质检标准流程图"
+            },
+            {
+                label: "对比说明版",
+                badge: "alternative",
+                text: "亲，有些商家会故意找小瑕疵压价，我们不会。只要您描述准确，报价就是实价。",
+                note: "对比说明"
+            },
+            {
+                label: "保障强调版",
+                badge: "alternative",
+                text: "亲，我们的保障是这样的：\n1. 视频连线质检，您全程监督\n2. 质检标准公开透明\n3. 如价格不符，可免费取消，包邮寄回\n4. 预付款已付60%，您没有资金风险\n\n所以完全不用担心到手刀的问题。",
+                note: "强调多重保障"
+            }
+        ],
+        warnings: ["不要只说'不会压价'而不说明标准", "不要回避取消交易的问题", "不要给客户虚假承诺"],
+        tips: ["详细说明质检标准", "承诺全程视频透明", "明确取消交易保障"]
+    },
+    {
+        id: "P4-003",
+        scene: "质检担忧-换零件",
+        customerType: "确定意向用户",
+        psychology: "担心手机寄过去后被换零件",
+        goal: "消除安全顾虑，说明监督机制",
+        strategy: "监督机制+视频保障+品牌信誉",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，这点您绝对放心！我们通讯猫是正规品牌，总部在深圳，绝不会做这种事。整个质检过程视频连线，您远程监督；或者我们拍摄详细的拆包、质检视频发给您确认。每一步都在您的\"远程监督\"下操作，绝不可能换零件。我们在抖音/美团都是认证企业，2000多家线上连锁，为了这一台手机毁掉品牌信誉，不值得。",
+                note: "关键：提供可验证的方法（IMEI核对）"
+            },
+            {
+                label: "IMEI确认版",
+                badge: "alternative",
+                text: "亲，您可以在寄出前记录下手机的IMEI码（拨号界面输入*#06#），质检时我们会核对，确保是同一台手机。",
+                note: "提供可验证的方法"
+            },
+            {
+                label: "品牌信誉版",
+                badge: "alternative",
+                text: "亲，我们做的是长久生意，品牌信誉就是生命。为了这一台手机换零件，毁掉几千家连锁的口碑，这种事我们不可能做。您完全可以放心。",
+                note: "强调品牌信誉"
+            }
+        ],
+        warnings: ["不要说'放心，不会的'而不解释", "不要嘲笑客户的担心", "不要回避问题"],
+        tips: ["说明视频监督机制", "提供IMEI核对方法", "强调品牌信誉保障"]
+    },
+    {
+        id: "P4-004",
+        scene: "尾款担忧-不打款",
+        customerType: "确定意向用户",
+        psychology: "担心收到手机后不支付尾款",
+        goal: "消除资金安全顾虑",
+        strategy: "企业背书+流程说明+法律保障",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，这一点您绝对可以放心！我们通讯猫是工商注册的企业品牌，总部在深圳，在抖音、美团都是认证企业，也是行业里的头部回收品牌。我们做的是长久生意，信誉就是生命。如果为了这一台手机的钱跑路或者赖账，那我们的品牌早就做不下去了。而且预付款已经支付了60%，我们比您更想顺利完成交易。",
+                note: "关键：强调我们已经先付60%，风险共担"
+            },
+            {
+                label: "凭证保留版",
+                badge: "alternative",
+                text: "亲，所有交易都有电子合同和付款凭证，万一有问题，您可以凭这些向平台投诉或走法律途径。",
+                note: "强调法律保障"
+            },
+            {
+                label: "换位思考版",
+                badge: "alternative",
+                text: "亲，您想想，我们已经先付了60%的预付款，如果我们要赖账，那这60%不是白给了吗？我们比您更想顺利完成交易。",
+                note: "换位思考"
+            }
+        ],
+        warnings: ["不要只说'放心'而不解释", "不要表现出不耐烦", "不要回避问题"],
+        tips: ["强调企业资质和品牌信誉", "说明预付款机制（我们已经先付了60%）", "告知法律保障"]
+    },
+    {
+        id: "P4-005",
+        scene: "客户犹豫-价格还是不满意",
+        customerType: "确定意向用户",
+        psychology: "客户对价格还是不满意，犹豫不决",
+        goal: "最后的价格谈判和价值强调",
+        strategy: "最后让步+价值强调+限时锁定",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，我理解您对价格的期望。说实话，这个报价已经是我们的底价了。但看您确实有诚意，我私人给您申请个优惠：如果您今天能确定交易，我给您申请50元的红包补贴，这已经是我能争取的最大限度了。而且我们是源头直收，没有中间环节，加上60%预付款保障，整体来说还是很有竞争力的。您看今天能确定吗？",
+                note: "关键：最后一次让步后不再让步，保持尊严"
+            },
+            {
+                label: "最后尝试版",
+                badge: "alternative",
+                text: "亲，如果这个价格您还是不能接受，那可能我们确实不太合适。买卖自愿，您也可以去其他平台对比一下，如果他们的到手价确实比我们高，您选他们也是应该的。",
+                note: "保持尊严，不卑不亢"
+            },
+            {
+                label: "价值总结版",
+                badge: "alternative",
+                text: "亲，我给您总结一下我们的优势：\n① 源头直收，没有中间环节\n② 60%预付款保障\n③ 视频质检全程透明\n④ 不满意免费寄回\n⑤ 今天确定还有50元红包\n\n综合考虑，这个性价比真的很高了。",
+                note: "总结价值"
+            }
+        ],
+        warnings: ["不要无底线的让步", "不要表现出 desperation", "不要强迫客户"],
+        tips: ["给出最后的有限让步", "强调综合价值", "保持尊严，不卑不亢"]
+    },
+    {
+        id: "P4-006",
+        scene: "客户临时有事-改期",
+        customerType: "确定意向用户",
+        psychology: "客户临时有事，需要改时间",
+        goal: "灵活处理，保持客户体验",
+        strategy: "理解+灵活安排+保持联系",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "好的亲，完全理解！您先忙您的事，时间我们随时可以再约。您看明天/后天哪个时间段方便？我帮您重新安排。或者您忙完这阵再联系我，我随时待命。",
+                note: "关键：保持灵活性，不要因此失去客户"
+            },
+            {
+                label: "保持联系版",
+                badge: "alternative",
+                text: "亲，那我们先约明天下午，如果明天您还有事，提前1小时告诉我，我帮您改期，不收取任何改期费用。",
+                note: "主动提出改期方案"
+            },
+            {
+                label: "关怀版",
+                badge: "alternative",
+                text: "亲，没关系，您先处理您的事。改期不收取任何费用，您什么时候方便随时告诉我，我优先给您安排。",
+                note: "展现关怀"
+            }
+        ],
+        warnings: ["不要表现出不耐烦", "不要收取改期费用", "不要因此降低服务质量"],
+        tips: ["表示理解和配合", "主动提出改期方案", "保持积极的服务态度"]
+    },
+    {
+        id: "P4-007",
+        scene: "客户犹豫-再考虑",
+        customerType: "确定意向用户",
+        psychology: "客户临到交易时犹豫，想再考虑",
+        goal: "了解顾虑，给出决策支持",
+        strategy: "了解顾虑+限时优惠+决策辅助",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，是还有什么顾虑吗？您可以跟我说说，我帮您分析。如果是价格问题，我可以说今天的报价有效期是24小时，因为行情每天都在变。如果您今天能确定，我可以按今天的价格锁定；如果过两天再卖，可能需要重新报价，而且可能跌价。",
+                note: "关键：了解真实顾虑，不要强行推销"
+            },
+            {
+                label: "坦诚沟通版",
+                badge: "alternative",
+                text: "亲，买卖自愿，您想再考虑完全没问题。但我建议您考虑清楚两点：\n①是否确定要卖\n②我们的价格和服务是否满意\n\n如果都OK，早卖早省心。",
+                note: "帮助客户理清决策因素"
+            },
+            {
+                label: "限时锁定版",
+                badge: "alternative",
+                text: "亲，我理解您想再考虑。但今天的报价有效期是24小时，明天可能就要重新报价了。如果您今天能确定，我可以按今天的价格锁定。",
+                note: "制造紧迫感"
+            }
+        ],
+        warnings: ["不要强迫客户马上决定", "不要表现出失望或不耐烦", "不要贬低客户的犹豫"],
+        tips: ["了解客户真实顾虑", "给出限时优惠（报价有效期）", "帮助客户理清决策因素"]
+    }
+];
+
+const scriptsAfter = [
+    {
+        id: "P5-001",
+        scene: "交易完成-感谢",
+        customerType: "已成交用户",
+        psychology: "交易顺利完成",
+        goal: "感谢客户，建立长期关系",
+        strategy: "感谢+评价邀请+长期价值",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，交易顺利完成！感谢您选择通讯猫。如果您对我们的服务满意，麻烦在抖音/美团给我们留个好评，您的每一条评价都是我们前进的动力。另外，如果您或身边朋友还有闲置设备要处理，随时找我，老用户有专属优惠哦~",
+                note: "关键：老客户是宝贵的资源，要维护好关系"
+            },
+            {
+                label: "简单版",
+                badge: "alternative",
+                text: "亲，交易完成，钱已到账。感谢您的信任！有需要随时联系~",
+                note: "简洁版"
+            },
+            {
+                label: "深度维护版",
+                badge: "alternative",
+                text: "亲，交易顺利完成！钱已到账，请查收。\n\n感谢您的信任！我已经给您备注了老用户标签，下次您或朋友有设备要卖，直接找我，给您申请老用户专属价，比市场价高30-50元。\n\n另外麻烦您在抖音/美团给我们留个好评，截图给我还有小红包哦～",
+                note: "深度维护"
+            }
+        ],
+        warnings: ["不要交易完成就不理客户", "不要强迫客户给好评", "不要立即推销"],
+        tips: ["真诚感谢", "邀请评价（但不强迫）", "建立长期联系"]
+    },
+    {
+        id: "P5-002",
+        scene: "客户反馈-好评",
+        customerType: "已成交用户",
+        psychology: "客户主动反馈好评",
+        goal: "感谢并强化关系",
+        strategy: "感谢+回馈+长期维护",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "太感谢您的好评了！您的认可就是我们最大的动力。我给您备注了老用户标签，下次您或朋友有设备要卖，直接找我，给您申请老用户专属价，比市场价高30-50元。再次感谢！",
+                note: "关键：好评客户要重点维护"
+            },
+            {
+                label: "截图留存版",
+                badge: "alternative",
+                text: "亲，可以麻烦您截图发我吗？我发给主管申请给您额外的小红包感谢~",
+                note: "请求截图用于内部激励"
+            },
+            {
+                label: "超额回馈版",
+                badge: "alternative",
+                text: "亲，太感谢您的好评了！我给您申请了20元红包作为感谢，请查收！下次有设备要卖直接找我，老用户专属价，比市场价高30-50元。",
+                note: "给予实质回馈"
+            }
+        ],
+        warnings: ["不要只是简单谢谢", "不要不给予回馈", "不要浪费好评机会"],
+        tips: ["真诚感谢", "给予实质回馈（老用户价）", "请求截图用于内部激励"]
+    },
+    {
+        id: "P5-003",
+        scene: "客户反馈-投诉",
+        customerType: "已成交用户",
+        psychology: "客户对服务或价格不满意",
+        goal: "妥善处理投诉，挽回客户关系",
+        strategy: "倾听+道歉+解决+补偿",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，非常抱歉给您带来了不好的体验。您先别急，跟我说说具体情况，我帮您核实处理。如果是我们的问题，一定给您一个满意的解决方案。",
+                note: "关键：投诉处理要快，态度要诚恳"
+            },
+            {
+                label: "具体处理版",
+                badge: "alternative",
+                text: "亲，我理解您的不满。关于XX问题，实际情况是...（解释原因）。为了弥补这次的体验，我帮您申请XX补偿（红包/加价回购/优先服务等），您看可以吗？",
+                note: "给出具体解决方案"
+            },
+            {
+                label: "紧急处理版",
+                badge: "emergency",
+                text: "亲，非常抱歉！我立即帮您处理，请给我10分钟核实情况。无论什么问题，我一定给您一个满意的答复。",
+                note: "紧急情况"
+            }
+        ],
+        warnings: ["不要推诿责任", "不要与客户争辩", "不要敷衍了事"],
+        tips: ["真诚道歉", "倾听客户诉求", "给出具体解决方案", "适当补偿"]
+    },
+    {
+        id: "P5-004",
+        scene: "复检申请",
+        customerType: "已成交用户",
+        psychology: "客户对质检结果有异议，申请复检",
+        goal: "处理复检申请，维护客户权益",
+        strategy: "接受申请+复检流程+结果处理",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，您放心，如果您对质检结果有异议，我们可以安排复检。复检由另一位工程师进行，全程视频记录。如果复检结果与初次有差异，以复检为准，多退少补。您看是否需要安排复检？",
+                note: "关键：复检是客户权益，要积极配合"
+            },
+            {
+                label: "流程说明版",
+                badge: "alternative",
+                text: "亲，复检需要1-2个工作日，期间手机由我们保管。复检结果出来后，如果价格有调整，我们会第一时间通知您。",
+                note: "说明复检流程"
+            }
+        ],
+        warnings: ["不要拒绝复检申请", "不要拖延处理", "不要质疑客户的动机"],
+        tips: ["接受复检申请", "说明复检流程", "承诺公平处理"]
+    },
+    {
+        id: "P5-005",
+        scene: "二次销售-老客户",
+        customerType: "已成交用户",
+        psychology: "老客户再次有设备要卖",
+        goal: "提供老用户专属服务",
+        strategy: "老用户识别+专属优惠+优先服务",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "亲，欢迎回来！您是咱们老用户了，我给您申请老用户专属价，比市场价高30-50元。而且优先安排顺丰上门取件。您这次要卖什么设备？",
+                note: "关键：老用户是宝贵资产，要差异化对待"
+            },
+            {
+                label: "关怀版",
+                badge: "alternative",
+                text: "亲，好久不见！最近又换新机了？老用户有专属福利，我给您报个最优价~",
+                note: "展现关怀"
+            },
+            {
+                label: "直接优惠版",
+                badge: "alternative",
+                text: "亲，欢迎回来！老用户专属价已准备好，比新用户高30-50元。您这次要卖什么？我立即给您报价。",
+                note: "直接给出优惠"
+            }
+        ],
+        warnings: ["不要当新客户对待", "不要不给老用户优惠", "不要降低服务质量"],
+        tips: ["识别老用户身份", "主动提供专属优惠", "提供优先服务"]
+    },
+    {
+        id: "P5-006",
+        scene: "推荐新客户",
+        customerType: "已成交用户",
+        psychology: "老客户推荐朋友来卖手机",
+        goal: "感谢推荐，给予奖励",
+        strategy: "感谢+奖励+双向福利",
+        scripts: [
+            {
+                label: "标准版（推荐）",
+                badge: "recommended",
+                text: "太感谢您了！感谢您信任我们，还推荐给朋友。我给您和朋友都申请了推荐红包，交易完成后各得XX元。您朋友报您的手机号就可以享受老用户价。再次感谢！",
+                note: "关键：推荐奖励要及时兑现"
+            },
+            {
+                label: "长期合作版",
+                badge: "alternative",
+                text: "亲，如果您身边还有朋友要卖手机，随时推荐给我。每成功一单都有红包，上不封顶~",
+                note: "建立长期推荐机制"
+            },
+            {
+                label: "即时奖励版",
+                badge: "alternative",
+                text: "亲，太感谢您推荐了！推荐红包已经发给您了，请查收！您朋友报您的手机号享受老用户价，交易完成后他也有红包。",
+                note: "即时奖励"
+            }
+        ],
+        warnings: ["不要只是口头感谢", "不要不给奖励", "不要忽视推荐价值"],
+        tips: ["真诚感谢", "给予实质奖励", "建立长期推荐机制"]
+    },
+    {
+        id: "P5-007",
+        scene: "长期维护-朋友圈",
+        customerType: "所有成交/未成交用户",
+        psychology: "在朋友圈保持存在感，培育潜在客户",
+        goal: "内容营销，建立专业形象",
+        strategy: "价值内容+行情信息+互动维护",
+        scripts: [
+            {
+                label: "朋友圈内容示例",
+                badge: "recommended",
+                text: "【朋友圈内容示例】\n①今日回收行情播报：iPhone 15系列价格稳定，是出手好时机\n②避坑指南：卖手机前必做的3件事\n③用户好评截图：感谢XX用户的信任\n④环保理念：每台回收手机都在为地球减负",
+                note: "关键：朋友圈是长期培育客户的重要阵地"
+            },
+            {
+                label: "互动策略",
+                badge: "alternative",
+                text: "【互动策略】\n定期点赞评论客户朋友圈，保持互动\n节假日发送祝福\n行情变动时主动通知",
+                note: "保持互动"
+            },
+            {
+                label: "内容规划版",
+                badge: "alternative",
+                text: "【每日内容规划】\n早上：行情播报/行业资讯\n中午：避坑指南/使用技巧\n晚上：用户好评/成交案例\n周末：环保理念/生活分享",
+                note: "内容规划"
+            }
+        ],
+        warnings: ["不要只发广告", "不要刷屏", "不要不互动"],
+        tips: ["提供有价值的内容", "保持适度频率（每天1-2条）", "积极互动"]
+    }
+];
+
+const quickReplies = [
+    { scene: "开场白", content: "您好！我是通讯猫官方回收顾问小芳，总部在深圳，源头直收。顺丰上门取件，先付60%预付款，视频质检透明。您有闲置设备要卖吗？" },
+    { scene: "品牌介绍", content: "通讯猫是源头回收商，总部在深圳，没有中间商赚差价。2000+线上连锁，抖音/美团认证企业，口碑可查。" },
+    { scene: "回收流程", content: "顺丰上门取件（包邮）→邮寄到深圳总部→视频连线质检→检测无误支付尾款。先付60%预付款，全程透明监督。" },
+    { scene: "价格承诺", content: "只要机况描述准确，绝不到手刀，按原价收！我们是源头直收，没有中间环节，价格就是实价。" },
+    { scene: "价格异议-太低", content: "亲，我理解您的期望。我们是源头直收，没有中间环节，这个报价已经是很有竞争力的了。如果您今天能确定，我可以申请30-50元红包，这是我最大的权限了。" },
+    { scene: "价格异议-别家高", content: "亲，建议您对比'到手价'而不是'报价'。有些商家虚报高价，到手刀后实际更低。我们有60%预付款保障，视频质检透明，更靠谱。" },
+    { scene: "预付款说明", content: "顺丰取件时先付60%预付款（最高2000元），质检无误后付尾款。视频连线质检，全程您监督，不满意可取消，免费寄回。" },
+    { scene: "数据安全", content: "我们使用专业数据粉碎软件，多次覆盖写入，确保信息无法恢复。质检前深度清除，保护您的隐私安全。" },
+    { scene: "质检标准", content: "统一标准检查：外观成色、功能测试（屏幕/摄像头/面容等）、拆修检测。视频连线，全程透明。" },
+    { scene: "取消保障", content: "如果质检后价格与预期不符，您可以选择取消交易，我们免费将手机寄回给您（包邮），不收取任何费用。" },
+    { scene: "老用户福利", content: "老用户享受专属价，比市场价高30-50元，优先安排顺丰上门。推荐朋友成功交易，双方都有红包奖励。" },
+    { scene: "结束语", content: "感谢您的信任！有任何问题随时联系我，祝您生活愉快~" }
+];
+
+const commonIssues = [
+    {
+        question: "客户担心先打款有风险",
+        scripts: [
+            {
+                label: "标准应对",
+                badge: "recommended",
+                text: "理解您的顾虑。我们的先行打款模式是为了提升客户体验，让您更安心。\n\n【我们的保障】\n• 公司正规注册，可查询营业执照\n• 交易全程在群内进行，记录可查\n• 顺丰上门取件，物流可追踪\n\n【您的保障】\n• 打款后您才需要交机，资金已到账\n• 如我们违约，您已收到款项，无资金风险\n\n如果您仍有顾虑，也可以选择传统的'先寄后付'模式。",
+                note: "强调双方保障，提供备选方案"
+            },
+            {
+                label: "换位思考版",
+                badge: "alternative",
+                text: "亲，您想想，我们是先给您打钱，您才需要交机。就算我们有问题，您已经收到钱了，有什么风险呢？反而是我们承担了风险。",
+                note: "换位思考"
+            }
+        ],
+        keyPoints: "强调双方保障，提供备选方案"
+    },
+    {
+        question: "客户不愿意提供身份证",
+        scripts: [
+            {
+                label: "标准应对",
+                badge: "recommended",
+                text: "完全理解您的顾虑，身份信息确实需要谨慎保护。\n\n【说明】\n• 这是公安部门对二手回收行业的合规要求\n• 目的是防止赃机流通，保护买卖双方的合法权益\n• 我们采用加密存储，严格保护隐私\n\n【隐私保护措施】\n• 您可以在身份证上加水印：'仅限通讯猫回收登记使用'\n• 信息仅用于合规登记，绝不用于其他用途\n• 交易完成后信息将被安全存档\n\n如果您实在不方便提供，我们也可以采用其他合规方式，请@主管协助处理。",
+                note: "解释合规要求，强调隐私保护"
+            },
+            {
+                label: "简化版",
+                badge: "alternative",
+                text: "亲，这是行业合规要求，但您放心，我们严格保护隐私。您可以在身份证上加水印'仅限回收登记使用'，信息仅用于合规登记。",
+                note: "简化说明"
+            }
+        ],
+        keyPoints: "解释合规要求，强调隐私保护"
+    },
+    {
+        question: "客户询问检测标准",
+        scripts: [
+            {
+                label: "标准应对",
+                badge: "recommended",
+                text: "【我们的检测标准】\n\n📱 外观检测：\n• 屏幕：是否有划痕、碎裂、老化\n• 边框：是否有磕碰、掉漆\n• 后盖：是否有划痕、碎裂\n\n⚙️ 功能检测：\n• 基础功能：通话、WiFi、蓝牙、摄像头\n• 屏幕显示：是否有坏点、亮点、色差\n• 电池健康：电池容量、充电功能\n• 面容/指纹：生物识别功能是否正常\n\n🔒 合规检测：\n• ID是否已退出\n• 是否有锁机、隐藏ID\n• 是否为赃机、假机\n\n【检测时间】\n• 普通设备：10分钟\n• 如有特殊情况会及时通知您",
+                note: "详细说明检测项目和标准"
+            }
+        ],
+        keyPoints: "详细说明检测项目和标准"
+    },
+    {
+        question: "客户催问尾款",
+        scripts: [
+            {
+                label: "标准应对",
+                badge: "recommended",
+                text: "理解您的心情，我来帮您查询一下进度。\n\n【当前状态】\n• 设备已到达：[是/否]\n• 检测状态：[进行中/已完成]\n• 尾款状态：[待支付/已支付]\n\n【预计时间】\n• 检测完成预计：[时间]\n• 尾款支付预计：[时间]\n\n我会持续跟进，一有进展立即通知您。",
+                note: "主动查询，给出明确时间节点"
+            },
+            {
+                label: "紧急处理版",
+                badge: "emergency",
+                text: "亲，我立即帮您催促！请给我5分钟，我联系质检部门确认进度，马上回复您。",
+                note: "客户情绪激动时使用"
+            }
+        ],
+        keyPoints: "主动查询，给出明确时间节点"
+    },
+    {
+        question: "客户问为什么要先打款",
+        scripts: [
+            {
+                label: "标准应对",
+                badge: "recommended",
+                text: "先行打款是我们为了提升客户体验推出的服务。\n\n【对您的好处】\n• 资金先到账，您更安心\n• 无需担心我们收到货不打款\n• 交易更有保障\n\n【对我们的要求】\n• 我们必须更加严格核实设备信息\n• 确保设备与描述一致\n• 这是对双方的保障\n\n这也是我们专业性和实力的体现。",
+                note: "强调客户利益，体现专业性"
+            },
+            {
+                label: "对比版",
+                badge: "alternative",
+                text: "亲，传统的'先寄后付'您也担心我们收到货不打款对吧？我们先打款就是为了消除这个顾虑，让您更放心。",
+                note: "对比说明"
+            }
+        ],
+        keyPoints: "强调客户利益，体现专业性"
+    },
+    {
+        question: "客户说没有购机凭证",
+        scripts: [
+            {
+                label: "标准应对",
+                badge: "recommended",
+                text: "没关系，购机凭证不是唯一的验证方式。\n\n【替代方案】\n• 付款截图（微信/支付宝/银行转账记录）\n• 电子发票（可在购买平台下载）\n• 订单截图（京东/天猫/官网等）\n• 包装盒上的SN码照片\n\n【最低要求】\n至少提供一种能证明设备来源的材料即可。\n\n如果确实都没有，请@主管协助处理。",
+                note: "提供多种替代方案"
+            },
+            {
+                label: "简化版",
+                badge: "alternative",
+                text: "亲，没有发票也没关系。付款截图、订单截图、电子发票都可以。至少提供一种证明设备来源的材料就行。",
+                note: "简化说明"
+            }
+        ],
+        keyPoints: "提供多种替代方案"
+    }
+];
+
+// ============ FUNCTIONS ============
+
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        showToast('已复制到剪贴板');
+    }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('已复制到剪贴板');
+    });
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function renderFlow() {
+    const container = document.getElementById('flowContainer');
+    container.innerHTML = flowData.map((step, index) => `
+        <div class="flow-step ${index === 0 ? 'active' : ''}" data-step="${step.step}">
+            <div class="flow-step-number">${step.step}</div>
+            <div class="flow-step-content">
+                <div class="flow-step-title">${step.title}</div>
+                <div class="flow-step-desc">${step.desc}</div>
+                <div class="flow-step-actions">
+                    <button class="btn btn-primary btn-sm" onclick="toggleStepDetail(${step.step})">查看话术</button>
+                    <button class="btn btn-success btn-sm" onclick="markStepComplete(${step.step})">标记完成</button>
+                </div>
+                <div id="step-detail-${step.step}" style="display:none; margin-top:16px;">
+                    ${renderScriptOptions(step.scripts)}
+                    ${step.warnings ? `<div class="warning-box"><div class="warning-box-title">⚠️ 注意事项</div><ul>${step.warnings.map(w => `<li>${w}</li>`).join('')}</ul></div>` : ''}
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function toggleStepDetail(stepId) {
+    const detail = document.getElementById(`step-detail-${stepId}`);
+    detail.style.display = detail.style.display === 'none' ? 'block' : 'none';
+}
+
+function markStepComplete(stepId) {
+    const step = document.querySelector(`[data-step="${stepId}"]`);
+    step.classList.add('completed');
+    step.classList.remove('active');
+    if (step.nextElementSibling) {
+        step.nextElementSibling.classList.add('active');
+    }
+    showToast(`步骤 ${stepId} 已完成`);
+}
+
+function renderScriptOptions(scripts) {
+    return `
+        <div class="script-options">
+            ${scripts.map(s => `
+                <div class="script-option">
+                    <div class="script-option-label">
+                        ${s.label}
+                        <span class="badge badge-${s.badge}">${s.badge === 'recommended' ? '推荐' : s.badge === 'alternative' ? '备选' : '紧急'}</span>
+                    </div>
+                    <div class="script-option-text">${s.text}</div>
+                    <div class="script-option-meta"><span>💡 ${s.note}</span></div>
+                    <div style="margin-top:10px;">
+                        <button class="btn btn-primary btn-sm" onclick='copyToClipboard(${JSON.stringify(s.text)})'>复制话术</button>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderScriptCards(scripts, containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = scripts.map(s => `
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span style="font-family:monospace; color:var(--primary); font-size:13px;">${s.id}</span>
+                    ${s.scene}
+                </div>
+                <div class="script-tags">
+                    <span class="tag tag-info">${s.customerType}</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div style="margin-bottom:12px; padding:10px; background:var(--gray-50); border-radius:var(--radius); font-size:13px;">
+                    <strong>客户心理：</strong>${s.psychology}<br>
+                    <strong>沟通目标：</strong>${s.goal}<br>
+                    <strong>核心策略：</strong>${s.strategy}
+                </div>
+                ${renderScriptOptions(s.scripts)}
+                ${s.warnings ? `<div class="warning-box"><div class="warning-box-title">⚠️ 禁忌事项</div><ul>${s.warnings.map(w => `<li>${w}</li>`).join('')}</ul></div>` : ''}
+                ${s.tips ? `<div class="tips-box"><div class="tips-box-title">💡 信任建立要点</div><ul>${s.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderChecklist() {
+    const mustDoList = document.getElementById('mustDoList');
+    const forbiddenList = document.getElementById('forbiddenList');
+
+    mustDoList.innerHTML = checklistData.mustDo.map((item) => `
+        <div class="checklist-item" onclick="toggleChecklist(this)">
+            <div class="checklist-checkbox">✓</div>
+            <div class="checklist-text">${item.text}</div>
+            <span class="checklist-importance ${item.importance === 'high' ? 'importance-high' : 'importance-medium'}">
+                ${item.importance === 'high' ? '⭐⭐⭐' : '⭐⭐'} ${item.consequence}
+            </span>
+        </div>
+    `).join('');
+
+    forbiddenList.innerHTML = checklistData.forbidden.map((item) => `
+        <div class="checklist-item" onclick="toggleChecklist(this)">
+            <div class="checklist-checkbox">✓</div>
+            <div class="checklist-text">${item.text}</div>
+            <span class="checklist-importance ${item.importance === 'high' ? 'importance-high' : 'importance-medium'}">
+                ${item.importance === 'high' ? '⭐⭐⭐' : '⭐⭐'} ${item.consequence}
+            </span>
+        </div>
+    `).join('');
+}
+
+function toggleChecklist(item) {
+    item.classList.toggle('checked');
+    updateProgress();
+}
+
+function updateProgress() {
+    const items = document.querySelectorAll('#mustDoList .checklist-item');
+    const checked = document.querySelectorAll('#mustDoList .checklist-item.checked');
+    const progress = Math.round((checked.length / items.length) * 100);
+    document.getElementById('mustDoProgress').innerHTML = `
+        <div style="font-size:12px; color:var(--gray-500);">${checked.length}/${items.length} 已完成</div>
+        <div class="progress-bar" style="width:120px;">
+            <div class="progress-bar-fill" style="width:${progress}%"></div>
+        </div>
+    `;
+}
+
+function renderCourier() {
+    const container = document.getElementById('courierContent');
+    container.innerHTML = courierData.map(c => `
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">${c.scene}</div>
+                <span class="tag tag-info">${c.target}</span>
+            </div>
+            <div class="card-body">
+                ${renderScriptOptions(c.scripts)}
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderQuickReplies() {
+    const grid = document.getElementById('quickReplyGrid');
+    grid.innerHTML = quickReplies.map(q => `
+        <div class="quick-reply-card" onclick='copyToClipboard(${JSON.stringify(q.content)})'>
+            <div class="quick-reply-title">${q.scene}</div>
+            <div class="quick-reply-text">${q.content}</div>
+        </div>
+    `).join('');
+}
+
+function renderCommonIssues() {
+    const container = document.getElementById('commonIssuesContent');
+    container.innerHTML = commonIssues.map((issue) => `
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">${issue.question}</div>
+            </div>
+            <div class="card-body">
+                ${renderScriptOptions(issue.scripts)}
+                <div class="tips-box">
+                    <div class="tips-box-title">💡 核心要点</div>
+                    <p style="margin:0; font-size:13px; color:#1e3a5f;">${issue.keyPoints}</p>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function initNavigation() {
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('.section');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const sectionId = item.dataset.section;
+            navItems.forEach(n => n.classList.remove('active'));
+            item.classList.add('active');
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById(`section-${sectionId}`).classList.add('active');
+        });
+    });
+}
+
+function initSearch() {
+    const searchInput = document.getElementById('globalSearch');
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        if (query.length < 2) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('section-flow').classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector('[data-section="flow"]').classList.add('active');
+            return;
+        }
+        performSearch(query);
+    });
+}
+
+function performSearch(query) {
+    const results = [];
+    const allScripts = [
+        ...scriptsBrand.map(s => ({ ...s, stage: '品牌人设期' })),
+        ...scriptsInquiry.map(s => ({ ...s, stage: '客户问诊期' })),
+        ...scriptsPrice.map(s => ({ ...s, stage: '机型估价期' })),
+        ...scriptsDeal.map(s => ({ ...s, stage: '交易促成期' })),
+        ...scriptsAfter.map(s => ({ ...s, stage: '售后保障期' }))
+    ];
+
+    allScripts.forEach(s => {
+        if (s.scene.toLowerCase().includes(query) || s.psychology.toLowerCase().includes(query) ||
+            s.goal.toLowerCase().includes(query) || s.strategy.toLowerCase().includes(query) ||
+            s.id.toLowerCase().includes(query)) {
+            results.push({ type: 'script', data: s });
+        }
+        s.scripts.forEach(sc => {
+            if (sc.text.toLowerCase().includes(query) || sc.note.toLowerCase().includes(query)) {
+                if (!results.find(r => r.data.id === s.id)) {
+                    results.push({ type: 'script', data: s });
+                }
+            }
+        });
+    });
+
+    quickReplies.forEach(q => {
+        if (q.scene.toLowerCase().includes(query) || q.content.toLowerCase().includes(query)) {
+            results.push({ type: 'quick', data: q });
+        }
+    });
+
+    commonIssues.forEach(i => {
+        if (i.question.toLowerCase().includes(query)) {
+            results.push({ type: 'issue', data: i });
+        }
+    });
+
+    flowData.forEach(f => {
+        if (f.title.toLowerCase().includes(query) || f.desc.toLowerCase().includes(query)) {
+            results.push({ type: 'flow', data: f });
+        }
+    });
+
+    displaySearchResults(results, query);
+}
+
+function displaySearchResults(results, query) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-search').classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+    document.getElementById('searchDesc').textContent = `找到 ${results.length} 个与 "${query}" 相关的结果`;
+
+    const container = document.getElementById('searchResults');
+    if (results.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div style="font-size:48px; margin-bottom:16px;">🔍</div>
+                <div class="empty-state-title">未找到相关结果</div>
+                <p>请尝试其他关键词</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = results.map(r => {
+        if (r.type === 'script') {
+            const stageClass = r.data.stage === '品牌人设期' ? 'brand' : r.data.stage === '客户问诊期' ? 'inquiry' : r.data.stage === '机型估价期' ? 'price' : r.data.stage === '交易促成期' ? 'deal' : 'after';
+            return `
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <span class="tag stage-${stageClass}">${r.data.stage}</span>
+                            ${r.data.scene}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        ${renderScriptOptions(r.data.scripts)}
+                    </div>
+                </div>
+            `;
+        } else if (r.type === 'quick') {
+            return `
+                <div class="card">
+                    <div class="card-header"><div class="card-title">快捷回复: ${r.data.scene}</div></div>
+                    <div class="card-body">
+                        <div class="script-content">${r.data.content}</div>
+                        <button class="btn btn-primary btn-sm" onclick='copyToClipboard(${JSON.stringify(r.data.content)})'>复制</button>
+                    </div>
+                </div>
+            `;
+        } else if (r.type === 'issue') {
+            return `
+                <div class="card">
+                    <div class="card-header"><div class="card-title">常见问题: ${r.data.question}</div></div>
+                    <div class="card-body">
+                        ${renderScriptOptions(r.data.scripts)}
+                    </div>
+                </div>
+            `;
+        } else if (r.type === 'flow') {
+            return `
+                <div class="card">
+                    <div class="card-header"><div class="card-title">流程步骤 ${r.data.step}: ${r.data.title}</div></div>
+                    <div class="card-body">
+                        <p>${r.data.desc}</p>
+                        ${renderScriptOptions(r.data.scripts)}
+                    </div>
+                </div>
+            `;
+        }
+    }).join('');
+}
+
+// TXM_PRACTICAL_JS_START — 新增实战数据和工具，原数据与函数保留
+const practicalScenarioData = [
+    {
+        id: 'SX-001', bucket: 'inquiry', category: 'collect', scene: '索要关于本机、电池健康和外观资料',
+        customerType: '询价客户', psychology: '需要先提供机器资料才能准确判断机况和估价', goal: '一次收齐估价资料', strategy: '先索图、再问划痕磕碰、最后估价',
+        scripts: [
+            { label: '截图原话', badge: 'recommended', text: '老板，你这边发一下，关于本机的界面，跟电池的健康度。\n\n然后我这边给你估价。', note: '先索要关于本机和电池健康度' },
+            { label: '外观补充询问', badge: 'alternative', text: '这台手机划痕、磕碰严重吗？麻烦再提供一下手机外观图片。', note: '外观图片要包含正面、背面和边框四角' }
+        ],
+        warnings: ['没有看清外观和关于本机信息前，不要直接确定最终价格'], tips: ['图片要清楚', '同步确认是否拆修、进水或功能异常']
+    },
+    {
+        id: 'SX-002', bucket: 'inquiry', category: 'collect', scene: '补问内存并告知正在估价',
+        customerType: '资料待补客户', psychology: '已经发了部分资料，等待报价', goal: '补齐影响报价的内存信息', strategy: '简短追问+明确下一步',
+        scripts: [
+            { label: '补问内存', badge: 'recommended', text: '稍等，我这边给你估价。\n\n内存是多少的呢？', note: '内存不同，价格不同' }
+        ],
+        warnings: ['不要凭聊天备注猜内存'], tips: ['以“关于本机”截图和客户确认信息为准']
+    },
+    {
+        id: 'SX-003', bucket: 'price', category: 'price', scene: '首次报价与了解客户心理价位',
+        customerType: '价格沟通客户', psychology: '希望价格更高，可能直接问能不能再加', goal: '给出报价并了解客户预期', strategy: '先报价、再反问心理价位',
+        scripts: [
+            { label: '首次报价', badge: 'recommended', text: '老板，回收价格是[报价]元。', note: '把[报价]替换为本单实际报价' },
+            { label: '客户要求再加', badge: 'alternative', text: '回收价我已经报高给你了，你这边想卖多少钱呢？', note: '先了解客户心理价位，不直接承诺加价' }
+        ],
+        warnings: ['没有申请前不要承诺一定能加'], tips: ['记录客户心理价位', '需要时再向负责人申请']
+    },
+    {
+        id: 'SX-004', bucket: 'price', category: 'price', scene: '申请加价后的回复',
+        customerType: '持续议价客户', psychology: '已经给出心理价位，等待再次反馈', goal: '告知申请结果并推动客户决定', strategy: '说明新增金额+给出最终价',
+        scripts: [
+            { label: '申请成功后', badge: 'recommended', text: '老板久等了，反馈的结果是再给你加个[金额]元，就是[新报价]元。', note: '金额与新报价必须核对一致' },
+            { label: '继续抬价时', badge: 'alternative', text: '[报价]已经很高了，你考虑一下，老板。', note: '不要未经允许继续加价' }
+        ],
+        warnings: ['不得虚构“老板批准”', '不得私自修改报价'], tips: ['用实际批准结果回复']
+    },
+    {
+        id: 'SX-005', bucket: 'deal', category: 'deal', scene: '说明顺丰、预付款和尾款流程',
+        customerType: '准备成交客户', psychology: '关心距离、取件方式和款项安全', goal: '讲清顺丰上门与分段付款', strategy: '顺丰取件+预付款+检测后尾款',
+        scripts: [
+            { label: '截图原话（50%）', badge: 'recommended', text: '距离有点远，我们可以安排顺丰上门回收的哈，当面取件、当面打款，全程不耽误您的时间。因为是顺丰上门回收，我们只能先打50%预付款给您，然后我们收到机器检测没问题的话，再给您打尾款，可以吧？', note: '常规预付款为50%；如用60%或70%，必须按实际批准比例修改' }
+        ],
+        warnings: ['不要把70%说成常规比例', '客户未确认到账前不要安排交机'], tips: ['一般50%', '部分订单可60%', '70%必须特别申请']
+    },
+    {
+        id: 'SX-006', bucket: 'deal', category: 'trust', scene: '视频质检与不满意免费寄回',
+        customerType: '担心到手刀客户', psychology: '担心质检压价或取消后拿不回手机', goal: '说明透明质检和取消保障', strategy: '视频监督+逐项告知+免费寄回',
+        scripts: [
+            { label: '视频质检与寄回', badge: 'recommended', text: '整个过程视频连线，您可以全程监督，每一项检测结果都会当场告知您。如果质检后价格与您预期不符，您可以选择取消交易，我们免费将手机寄回给您（包邮），不收取任何费用。', note: '截图中的完整原话' }
+        ],
+        warnings: ['不要隐瞒取消流程', '不要承诺超出公司实际保障的事项'], tips: ['检测证据要清楚', '差异先沟通确认']
+    },
+    {
+        id: 'SX-007', bucket: 'deal', category: 'trust', scene: '客户担心收到手机后联系不上或不付尾款',
+        customerType: '强安全顾虑客户', psychology: '担心公司收机后失联或赖账', goal: '用企业资质、品牌信誉和预付款机制建立信任', strategy: '企业背书+风险共担',
+        scripts: [
+            { label: '品牌信誉说明', badge: 'recommended', text: '这一点您绝对可以放心！我们通讯猫是工商注册的企业品牌，总部在深圳，在抖音、美团都是认证企业，也是行业里的头部回收品牌。我们的企业文化是诚信，信誉就是生命。如果为了这一台手机的钱跑路或者赖账，那我们的品牌早就做不下去了。而且预付款已经支付了50%，我们比您更想顺利完成交易。', note: '使用前确认企业信息和认证信息仍符合公司现状' },
+            { label: '简短补充', badge: 'alternative', text: '老板，这个你放心，现在是法治社会，我们也不会做违法的事情。', note: '适合在前面已经充分说明后补充' }
+        ],
+        warnings: ['不要只让客户“放心”而不给可核实信息'], tips: ['可让客户自行查询通讯猫', '提供公司认可的资质资料']
+    },
+    {
+        id: 'SX-008', bucket: 'deal', category: 'trust', scene: '客户犹豫并担心邮寄磕碰',
+        customerType: '暂缓决定客户', psychology: '价格未满意，同时担心邮寄损坏后被压价', goal: '找出真实顾虑并分别处理', strategy: '先问顾虑+说明顺丰异常处理',
+        scripts: [
+            { label: '了解顾虑', badge: 'recommended', text: '老板，考虑回收处理吗？\n\n老板，你这边是有什么顾虑呢？', note: '客户说再考虑时使用' },
+            { label: '邮寄磕碰', badge: 'alternative', text: '邮寄的过程中，磕碰可以让顺丰按规定处理赔付。', note: '具体赔付以顺丰规则和实际认定为准' }
+        ],
+        warnings: ['不要把顺丰赔付说成无条件全额赔付'], tips: ['寄出前保留设备外观证据', '现场核对并规范包装']
+    },
+    {
+        id: 'SX-009', bucket: 'deal', category: 'deal', scene: '特别申请70%预付款',
+        customerType: '重点成交客户', psychology: '希望获得更高比例预付款', goal: '在规则内申请更高比例', strategy: '明确是“试着申请”，获批后才执行',
+        scripts: [
+            { label: '申请前沟通', badge: 'recommended', text: '可以的话，我试着帮你申请到预付款70%，你看可以不？', note: '70%不是常规比例，必须特别申请' },
+            { label: '客户同意后', badge: 'alternative', text: '你同意的话，我就去申请。', note: '必须等批准结果，不能提前说已通过' }
+        ],
+        warnings: ['未批准不得按70%申请打款', '不得把申请中说成已通过'], tips: ['保留特批记录', '在打款模板中写明批准结果']
+    },
+    {
+        id: 'SX-010', bucket: 'deal', category: 'deal', scene: '先行打款法律声明与客户确认',
+        customerType: '进入回收流程客户', psychology: '准备接受先行打款和顺丰取件', goal: '明确设备来源、申报真实性和违约责任', strategy: '完整发送+@客户+要求明确回复',
+        scripts: [
+            { label: '完整声明', badge: 'recommended', text: '您好，本次设备回收我们将优先为您先行打款，随后安排顺丰上门为您取件。\n请您知悉：您所出售的设备必须保证来源合法，无权属纠纷，非赃机、假机、组装翻新机，设备实际情况与申报信息完全相符。\n若存在货不对板、拒不寄件、售卖假机或赃机等情况，我方将直接向公安机关报案处理，追究您全部法律责任。\n请您回复：本人同意遵守全部条款，确认无误后我们即刻为您安排放款。\n\n@客户', note: '必须完整发送并取得明确回复' }
+        ],
+        warnings: ['“收到”“好的”不等于明确同意全部条款'], tips: ['保存客户确认记录']
+    },
+    {
+        id: 'SX-011', bucket: 'deal', category: 'deal', scene: '索要身份证照片并说明水印',
+        customerType: '待身份核验客户', psychology: '担心身份证隐私泄露', goal: '完成回收登记所需身份核验', strategy: '说明用途+允许专用水印',
+        scripts: [
+            { label: '索要身份证', badge: 'recommended', text: '老板，回收设备需要核对相关信息，麻烦您提供一下身份证照片。', note: '按公司批准的安全方式接收' },
+            { label: '隐私水印', badge: 'alternative', text: '如果担心隐私泄漏，可以在照片上打个文字，身份证上面标注：仅限通讯猫公司回收登记使用。', note: '证件资料不要录入本工具' }
+        ],
+        warnings: ['不得向无关人员转发证件资料'], tips: ['只用于本次回收登记', '资料按公司制度处理']
+    },
+    {
+        id: 'SX-012', bucket: 'deal', category: 'pickup', scene: '恢复出厂设置与抹掉iPhone',
+        customerType: '准备交机客户', psychology: '不知道恢复出厂设置入口和操作步骤', goal: '退出账号并清除设备内容', strategy: '按设置路径逐步操作',
+        scripts: [
+            { label: '简短引导', badge: 'recommended', text: '你先恢复出厂模式。\n\n打开手机设置，点到“通用”。', note: '客户问入口时先这样引导' },
+            { label: '完整操作步骤', badge: 'alternative', text: '1. 打开【设置】—【通用】—【传输或还原iPhone】\n2. 选择【抹掉所有内容和设置】\n3. 系统提示备份，不需要备份时点【不备份并继续】\n4. 输入锁屏密码验证；有屏幕使用时间密码时需额外输入\n5. 输入Apple ID密码关闭“查找”功能，点【继续】\n6. 若手机有eSIM，卖机选择抹掉eSIM，自用则保留\n7. 最后点击红色【抹掉iPhone】，等待自动重启并清除\n8. 完成后开机显示Hello激活界面', note: '操作前提醒客户自行备份需要保留的数据' }
+        ],
+        warnings: ['客户数据未备份前不要催促直接抹掉', '确认Apple ID已退出'], tips: ['取出SIM卡', '开机显示Hello界面后再交机']
+    },
+    {
+        id: 'SX-013', bucket: 'inquiry', category: 'collect', scene: '索要序列号、IMEI和维修情况',
+        customerType: '资料核验客户', psychology: '已发部分截图，需要补齐设备身份信息', goal: '核对同一台机器并确认维修情况', strategy: '索要序列号/IMEI截图+询问维修',
+        scripts: [
+            { label: '索要串码', badge: 'recommended', text: '你把手机的序列号跟IMEI串码发一下，拍照发我。', note: '信息以清晰截图为准' },
+            { label: '维修情况', badge: 'alternative', text: '然后你手机有没有维修过？麻烦把相关页面和设置截图发我。', note: '有维修需如实申报' }
+        ],
+        warnings: ['IMEI不要误写成IMEL'], tips: ['双卡设备核对IMEI1和IMEI2']
+    },
+    {
+        id: 'SX-014', bucket: 'deal', category: 'pickup', scene: '索要详细地址并安排顺丰时间',
+        customerType: '预付款已确认客户', psychology: '需要安排取件并协调时间', goal: '收齐地址和时间，预约顺丰', strategy: '先确认到账+再索地址+协调上门时间',
+        scripts: [
+            { label: '索要地址', badge: 'recommended', text: '老板，你发一下你的详细地址，我等一下叫顺丰。', note: '同时确认联系人、电话和方便时间' },
+            { label: '时间协调', badge: 'alternative', text: '老板，顺丰上门前会联系您。您方便的时间告诉我，我按时间安排。', note: '截图中客户提出3点前或3点后有事的场景' }
+        ],
+        warnings: ['客户确认预付款到账前，不安排交机'], tips: ['预约后补录顺丰单号']
+    },
+    {
+        id: 'SX-015', bucket: 'deal', category: 'deal', scene: '请质检师查验时发送鸭宝检测报告',
+        customerType: '待质检设备', psychology: '需要核对机况与申报信息', goal: '把鸭宝报告交给质检师辅助查验', strategy: '报告+型号/串码+客户申报信息核对',
+        scripts: [
+            { label: '发给质检师', badge: 'recommended', text: '@通讯猫质检员 请查验，鸭宝检测报告一并发送，请结合设备型号、序列号、IMEI和客户申报信息核对。', note: '鸭宝检测报告只发给质检师，不发给快递员' }
+        ],
+        warnings: ['鸭宝检测报告不要发给快递员', '信息不一致先交由质检师确认'], tips: ['请质检师查验时把鸭宝检测报告一起发']
+    }
+];
+
+const practicalFlowData = [
+    { title: '收集设备资料', desc: '外观图片、电池健康度、关于本机、内存及维修情况' },
+    { title: '估价与议价', desc: '报初价；客户议价时先问心理价位，再申请' },
+    { title: '发送条款并@客户', desc: '完整发送先行打款声明，取得明确同意回复' },
+    { title: '客户回复后请质检', desc: '型号、内存、电池、序列号、IMEI1/2、报价和鸭宝检测报告，@通讯猫质检员' },
+    { title: '身份核验', desc: '索要身份证照片，允许标注专用水印' },
+    { title: '确定预付款比例', desc: '常规50%；部分60%；70%必须特别申请并获批' },
+    { title: '申请打款并确认到账', desc: '核对金额，@通讯猫；客户明确回复已收到' },
+    { title: '安排顺丰并登记', desc: '收地址时间、预约顺丰、补单号并发回收登记' },
+    { title: '现场查验与交机', desc: '串码核对、退出ID、恢复出厂、顺丰揽收；鸭宝报告不发给快递员' },
+    { title: '到货检测与尾款', desc: '视频检测；无差异付尾款，有差异先沟通确认' }
+];
+
+const practicalBuckets = { inquiry: scriptsInquiry, price: scriptsPrice, deal: scriptsDeal, after: scriptsAfter };
+practicalScenarioData.forEach(item => practicalBuckets[item.bucket].push(item));
+
+let practicalTemplateType = 'quality';
+let practicalProgress = new Set();
+try {
+    const saved = JSON.parse(localStorage.getItem('txm_practical_progress') || '[]');
+    if (Array.isArray(saved)) practicalProgress = new Set(saved);
+} catch (e) {}
+
+function prValue(id, fallback = '[填写]') {
+    const el = document.getElementById(id);
+    return el && String(el.value).trim() ? String(el.value).trim() : fallback;
+}
+
+function prAmounts() {
+    const quote = Math.max(0, Number(document.getElementById('prQuote').value) || 0);
+    const rate = Number(document.getElementById('prRate').value) || 50;
+    const prepay = Math.round(quote * rate) / 100;
+    const balance = Math.round((quote - prepay) * 100) / 100;
+    return { quote, rate, prepay, balance };
+}
+
+function prCompact(n) {
+    return Number.isInteger(n) ? String(n) : Number(n).toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+}
+
+function prMoney(n) {
+    return '¥' + Number(n || 0).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+}
+
+function prAmountText(n) {
+    return prAmounts().quote ? prCompact(n) : '[自动计算]';
+}
+
+function practicalTemplates() {
+    const a = prAmounts();
+    const quoteText = a.quote ? prCompact(a.quote) : '[报价]';
+    const approval = a.rate === 70 ? '\n70%特别申请：[填写批准结果/批准人]' : a.rate === 60 ? '\n60%适用规则：[填写确认结果]' : '';
+    return {
+        quality: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\nIMEI1：${prValue('prImei1')}\nIMEI2：${prValue('prImei2', '无/待确认')}\n报价：${quoteText}元\n\n@通讯猫质检员 请查验`,
+        payment: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n报价：${quoteText}元\n预付款：${a.rate}%${approval}\n${quoteText} × ${a.rate}% = ${prAmountText(a.prepay)}元\n\n麻烦打款 @通讯猫`,
+        record: `回收人员：${prValue('prStaff', '林元伟')}\n型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\n顺丰单号：${prValue('prSf', '待填写')}\n预付款：${prAmountText(a.prepay)}元\n检测后无差异尾款：${prAmountText(a.balance)}元`,
+        balance: `设备到货检测无差异，请安排尾款。\n\n型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n总报价：${quoteText}元\n已付预付款：${prAmountText(a.prepay)}元\n应付尾款：${prAmountText(a.balance)}元\n顺丰单号：${prValue('prSf')}\n\n麻烦打款 @通讯猫`
+    };
+}
+
+function renderPracticalOrder() {
+    const a = prAmounts();
+    document.getElementById('prTotalMoney').textContent = prMoney(a.quote);
+    document.getElementById('prPrepayMoney').textContent = prMoney(a.prepay);
+    document.getElementById('prBalanceMoney').textContent = prMoney(a.balance);
+    document.getElementById('prFormula').textContent = a.quote ? `${prCompact(a.quote)} × ${a.rate}% = ${prCompact(a.prepay)}元；尾款 ${prCompact(a.balance)}元` : `报价 × ${a.rate}% = 预付款；报价 − 预付款 = 尾款`;
+    const rateNote = document.getElementById('prRateNote');
+    rateNote.className = 'psop-field-note' + (a.rate === 70 ? ' danger' : a.rate === 60 ? ' warn' : '');
+    rateNote.textContent = a.rate === 70 ? '70%必须先特别申请并获批' : a.rate === 60 ? '仅限符合规则的部分订单' : '常规订单按50%执行';
+    document.getElementById('prTemplateOutput').textContent = practicalTemplates()[practicalTemplateType];
+}
+
+function renderPracticalScenarios(filter = 'all') {
+    const container = document.getElementById('practicalScenarioGrid');
+    container.innerHTML = practicalScenarioData.map(item => `
+        <div class="card psop-scenario ${filter !== 'all' && item.category !== filter ? 'hidden' : ''}" data-pr-category="${item.category}">
+            <div class="card-header">
+                <div class="card-title"><span style="font-family:monospace;color:var(--primary);font-size:12px">${item.id}</span>${item.scene}</div>
+                <span class="psop-stage">${item.category === 'collect' ? '索资料' : item.category === 'price' ? '报价议价' : item.category === 'trust' ? '信任顾虑' : item.category === 'deal' ? '成交付款' : '取件验机'}</span>
+            </div>
+            <div class="card-body">
+                <div style="margin-bottom:10px;padding:9px;background:var(--gray-50);border-radius:8px;font-size:12px;color:var(--gray-600)"><strong>什么时候用：</strong>${item.psychology}</div>
+                ${renderScriptOptions(item.scripts)}
+                ${item.warnings ? `<div class="warning-box"><div class="warning-box-title">⚠️ 注意</div><ul>${item.warnings.map(w => `<li>${w}</li>`).join('')}</ul></div>` : ''}
+            </div>
+        </div>`).join('');
+}
+
+function savePracticalProgress() {
+    try { localStorage.setItem('txm_practical_progress', JSON.stringify([...practicalProgress])); } catch (e) {}
+}
+
+function renderPracticalFlow() {
+    const container = document.getElementById('practicalFlowline');
+    const current = practicalFlowData.findIndex((_, i) => !practicalProgress.has(i));
+    container.innerHTML = practicalFlowData.map((step, i) => `<button class="psop-flow-chip ${practicalProgress.has(i) ? 'done' : current === i ? 'current' : ''}" type="button" data-pr-flow="${i}" title="${step.desc}"><small>第${i + 1}步</small>${practicalProgress.has(i) ? '✓ ' : ''}${step.title}</button>`).join('');
+    const count = practicalProgress.size;
+    document.getElementById('practicalProgressText').textContent = `${count}/${practicalFlowData.length}`;
+    document.getElementById('practicalProgressFill').style.width = `${count / practicalFlowData.length * 100}%`;
+    document.getElementById('practicalNow').textContent = current === -1 ? '本单流程已完成，请确认资料归档' : `当前：第${current + 1}步 ${practicalFlowData[current].title} — ${practicalFlowData[current].desc}`;
+    container.querySelectorAll('[data-pr-flow]').forEach(btn => btn.addEventListener('click', () => {
+        const index = Number(btn.dataset.prFlow);
+        practicalProgress.has(index) ? practicalProgress.delete(index) : practicalProgress.add(index);
+        savePracticalProgress();
+        renderPracticalFlow();
+    }));
+}
+
+function openPracticalSop() {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-practical').classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const nav = document.querySelector('[data-section="practical"]');
+    if (nav) nav.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderPracticalScenarios();
+    renderPracticalFlow();
+    renderPracticalOrder();
+    document.querySelectorAll('#section-practical input, #section-practical select').forEach(el => {
+        el.addEventListener('input', renderPracticalOrder);
+        el.addEventListener('change', renderPracticalOrder);
+    });
+    document.querySelectorAll('[data-pr-template]').forEach(btn => btn.addEventListener('click', () => {
+        practicalTemplateType = btn.dataset.prTemplate;
+        document.querySelectorAll('[data-pr-template]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPracticalOrder();
+    }));
+    document.getElementById('copyPrTemplate').addEventListener('click', () => copyToClipboard(document.getElementById('prTemplateOutput').textContent));
+    document.querySelectorAll('[data-pr-filter]').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-pr-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPracticalScenarios(btn.dataset.prFilter);
+    }));
+    document.getElementById('prLoadExample').addEventListener('click', () => {
+        document.getElementById('prModel').value = '苹果17 Pro Max';
+        document.getElementById('prStorage').value = '512G';
+        document.getElementById('prQuote').value = '9300';
+        document.getElementById('prRate').value = '70';
+        renderPracticalOrder();
+        showToast('已载入70%特批示例');
+    });
+    document.getElementById('prClearOrder').addEventListener('click', () => {
+        ['prModel','prStorage','prBattery','prSerial','prImei1','prImei2','prSf','prQuote'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('prStaff').value = '林元伟';
+        document.getElementById('prRate').value = '50';
+        renderPracticalOrder();
+        showToast('本单信息已清空');
+    });
+    document.getElementById('resetPracticalProgress').addEventListener('click', () => {
+        practicalProgress.clear();
+        savePracticalProgress();
+        renderPracticalFlow();
+        showToast('实战流程进度已重置');
+    });
+    openPracticalSop();
+});
+// TXM_PRACTICAL_JS_END
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderFlow();
+    renderChecklist();
+    updateProgress();
+    renderCourier();
+    renderScriptCards(scriptsBrand, 'scriptsBrandContent');
+    renderScriptCards(scriptsInquiry, 'scriptsInquiryContent');
+    renderScriptCards(scriptsPrice, 'scriptsPriceContent');
+    renderScriptCards(scriptsDeal, 'scriptsDealContent');
+    renderScriptCards(scriptsAfter, 'scriptsAfterContent');
+    renderQuickReplies();
+    renderCommonIssues();
+    initNavigation();
+    initSearch();
+});
+</script>
+</body>
+</html>
