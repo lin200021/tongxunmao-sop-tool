@@ -245,17 +245,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 <aside class="sidebar">
 <!-- TXM_PRACTICAL_NAV_START — 新增入口，原导航保留 -->
 <div class="nav-section">
-<div class="nav-section-title">实战新增</div>
-<div class="nav-item" data-section="practical">
+<div class="nav-section-title">当前流程</div>
+<div class="nav-item active" data-section="practical">
 <span style="width:18px;height:18px;border-radius:5px;background:#2563eb;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">实</span>
 实战 SOP 工作台
-<span class="nav-badge">新增</span>
+<span class="nav-badge">当前</span>
 </div>
 </div>
 <!-- TXM_PRACTICAL_NAV_END -->
 <div class="nav-section">
 <div class="nav-section-title">交易流程</div>
-<div class="nav-item active" data-section="flow">
+<div class="nav-item" data-section="flow">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
 回收交易全流程
 </div>
@@ -312,11 +312,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 </aside>
 <main class="content">
 <!-- TXM_PRACTICAL_SECTION_START — 原内容前新增，原内容不删改 -->
-<div class="section" id="section-practical">
+<div class="section active" id="section-practical">
 <div class="psop-hero">
-<div class="psop-hero-kicker">新增 · 实际工作顺序</div>
+<div class="psop-hero-kicker">当前 · 实际工作顺序</div>
 <h2>先看现在要做什么，再复制对应话术</h2>
-<p>原工具里的所有流程、话术和注意事项完整保留。本页只把你补充的实战内容集中起来，并提供本单信息、预付款计算、内部模板和原始图片依据。</p>
+<p>这里按真实工作顺序集中展示本单信息、风险查询、顺丰取件、条款确认、质检查验、预付款计算和回收登记。旧版流程与历史话术仍保留在左侧供参考。</p>
 <div class="psop-rule-strip">
 <span class="psop-rule-pill">常规预付款 50%</span>
 <span class="psop-rule-pill">部分订单可 60%</span>
@@ -326,12 +326,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 </div>
 </div>
 
-<div class="psop-alert"><strong>当前口径提醒：</strong>原工具中的历史话术仍原样保留；实际操作预付款通常为50%，部分订单可到60%，70%必须先特别申请并获批。流程以“先确认条款和资料 → 申请预付款 → 客户确认到账 → 再安排顺丰”为准。</div>
+<div class="psop-alert"><strong>当前口径提醒：</strong>原工具中的历史60%话术暂时保留；实际操作预付款通常为50%，部分订单可到60%，70%必须先特别申请并获批。实际顺序为“了解机况并报价 → 收集客户详细定位和联系方式 → 客户还原并提交IMEI1 → 拉群 → 发送机况聊天记录和图片 → 安排顺丰 → 视频验机后确认揽收 → 发送条款让客户确认 → @质检员查验 → 身份验证 → 申请预付款 → 客户到账 → 回收登记”。群内图片主要供质检员查看，不在本网页展示或保存；快递员只负责取件，不参与收付款。</div>
 
 <div class="psop-progress-row">
-<span id="practicalNow">当前：第1步 收集设备资料</span>
+<span id="practicalNow">当前：第1步 了解设备机况</span>
 <div class="psop-progress-track"><div class="psop-progress-fill" id="practicalProgressFill"></div></div>
-<span id="practicalProgressText">0/10</span>
+<span id="practicalProgressText">0/13</span>
 <button class="btn btn-secondary btn-sm" type="button" id="resetPracticalProgress">重置</button>
 </div>
 <div class="psop-flowline" id="practicalFlowline"></div>
@@ -368,7 +368,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 </div>
 </div>
 
-<div class="psop-section-title"><div><h3>实战场景话术</h3><p>按客户现在的情况筛选，原话不改写</p></div></div>
+<div class="psop-section-title"><div><h3>实战场景话术</h3><p>按客户现在的情况筛选，选择后可以直接复制</p></div></div>
 <div class="psop-filters" id="practicalFilters">
 <button class="psop-filter active" type="button" data-pr-filter="all">全部</button>
 <button class="psop-filter" type="button" data-pr-filter="collect">索资料</button>
@@ -387,11 +387,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 </div>
 </div>
 <!-- TXM_PRACTICAL_SECTION_END -->
-<div class="section active" id="section-flow">
+<div class="section" id="section-flow">
 <h1 class="page-title">设备回收交易全流程</h1>
-<p class="page-desc">按照以下步骤完成每一笔回收交易，确保流程规范、无遗漏</p>
+<p class="page-desc">以下为历史保留流程；当前实际操作请以“实战 SOP 工作台”为准</p>
 <!-- TXM_PRACTICAL_ENTRY_START -->
-<div class="psop-entry"><div><strong>新增：按实际工作顺序查看实战 SOP</strong><span>原内容全部保留；新增了50%/60%/70%预付款规则、自动金额、实战截图话术和机况笔记。</span></div><button class="btn btn-primary" type="button" onclick="openPracticalSop()">打开实战 SOP</button></div>
+<div class="psop-entry"><div><strong>当前实际流程：打开实战 SOP 工作台</strong><span>旧版内容仅保留参考；实际顺序以实战 SOP 顶部流程为准。</span></div><button class="btn btn-primary" type="button" onclick="openPracticalSop()">打开实战 SOP</button></div>
 <!-- TXM_PRACTICAL_ENTRY_END -->
 <div class="card">
 <div class="card-body">
@@ -866,7 +866,7 @@ const scriptsInquiry = [
             {
                 label: "急用钱场景版",
                 badge: "alternative",
-                text: "亲，理解您急需用钱。我们最快可以今天安排顺丰上门取件，取件时先付60%预付款，您当天就能收到钱。整个流程2-3天就能拿到全款。",
+                text: "亲，理解您急需用钱。我们最快可以今天安排顺丰上门取件，顺丰显示揽收信息后，我们立即通知财务支付60%预付款。整个流程2-3天就能拿到全款。",
                 note: "客户表示急用钱时使用"
             }
         ],
@@ -1148,7 +1148,7 @@ const scriptsDeal = [
             {
                 label: "标准版（推荐）",
                 badge: "recommended",
-                text: "好的亲，我帮您安排顺丰上门取件。请确认：\n①取件地址\n②联系电话\n③方便取件的时间\n\n顺丰快递员会携带包装材料和收款设备上门，当面取件、当面支付60%预付款（最高2000元）。取件后1-2天内到达深圳总部完成质检，检测无误后支付尾款。",
+                text: "好的亲，我帮您安排顺丰上门取件。请确认：\n①取件地址\n②联系电话\n③方便取件的时间\n\n顺丰快递员会携带包装材料上门取件。顺丰显示揽收信息后，我们立即通知财务支付60%预付款（最高2000元）。取件后1-2天内到达深圳总部完成质检，检测无误后支付尾款。",
                 note: "关键：预付款60%，最高2000元，统一邮寄到深圳总部"
             },
             {
@@ -1557,7 +1557,7 @@ const quickReplies = [
     { scene: "价格承诺", content: "只要机况描述准确，绝不到手刀，按原价收！我们是源头直收，没有中间环节，价格就是实价。" },
     { scene: "价格异议-太低", content: "亲，我理解您的期望。我们是源头直收，没有中间环节，这个报价已经是很有竞争力的了。如果您今天能确定，我可以申请30-50元红包，这是我最大的权限了。" },
     { scene: "价格异议-别家高", content: "亲，建议您对比'到手价'而不是'报价'。有些商家虚报高价，到手刀后实际更低。我们有60%预付款保障，视频质检透明，更靠谱。" },
-    { scene: "预付款说明", content: "顺丰取件时先付60%预付款（最高2000元），质检无误后付尾款。视频连线质检，全程您监督，不满意可取消，免费寄回。" },
+    { scene: "预付款说明", content: "顺丰显示揽收信息后，由财务支付60%预付款（最高2000元）；质检无误后支付尾款。视频连线质检，全程您监督，不满意可取消，免费寄回。" },
     { scene: "数据安全", content: "我们使用专业数据粉碎软件，多次覆盖写入，确保信息无法恢复。质检前深度清除，保护您的隐私安全。" },
     { scene: "质检标准", content: "统一标准检查：外观成色、功能测试（屏幕/摄像头/面容等）、拆修检测。视频连线，全程透明。" },
     { scene: "取消保障", content: "如果质检后价格与预期不符，您可以选择取消交易，我们免费将手机寄回给您（包邮），不收取任何费用。" },
@@ -1572,7 +1572,7 @@ const commonIssues = [
             {
                 label: "标准应对",
                 badge: "recommended",
-                text: "理解您的顾虑。我们的先行打款模式是为了提升客户体验，让您更安心。\n\n【我们的保障】\n• 公司正规注册，可查询营业执照\n• 交易全程在群内进行，记录可查\n• 顺丰上门取件，物流可追踪\n\n【您的保障】\n• 打款后您才需要交机，资金已到账\n• 如我们违约，您已收到款项，无资金风险\n\n如果您仍有顾虑，也可以选择传统的'先寄后付'模式。",
+                text: "理解您的顾虑。我们的预付款模式是为了提升客户体验，让您更安心。\n\n【我们的保障】\n• 公司正规注册，可查询营业执照\n• 交易全程在群内进行，记录可查\n• 顺丰上门取件，物流可追踪\n\n【付款顺序】\n• 快递员上门取件并产生顺丰揽收信息\n• 我们确认揽收信息后，立即通知财务支付预付款\n• 设备到货质检无差异后支付尾款\n\n快递员只负责取件，不参与收付款。",
                 note: "强调双方保障，提供备选方案"
             },
             {
@@ -1638,7 +1638,7 @@ const commonIssues = [
             {
                 label: "标准应对",
                 badge: "recommended",
-                text: "先行打款是我们为了提升客户体验推出的服务。\n\n【对您的好处】\n• 资金先到账，您更安心\n• 无需担心我们收到货不打款\n• 交易更有保障\n\n【对我们的要求】\n• 我们必须更加严格核实设备信息\n• 确保设备与描述一致\n• 这是对双方的保障\n\n这也是我们专业性和实力的体现。",
+                text: "预付款是我们为了提升客户体验推出的服务。\n\n【付款顺序】\n• 先由顺丰上门取件\n• 顺丰显示揽收信息后，我们立即通知财务支付预付款\n• 到货质检无差异后支付尾款\n\n【对我们的要求】\n• 我们必须更加严格核实设备信息\n• 确保设备与描述一致\n• 这是对双方的保障\n\n快递员只负责取件，不参与收付款。",
                 note: "强调客户利益，体现专业性"
             },
             {
@@ -2046,9 +2046,9 @@ const practicalScenarioData = [
         id: 'SX-005', bucket: 'deal', category: 'deal', scene: '说明顺丰、预付款和尾款流程',
         customerType: '准备成交客户', psychology: '关心距离、取件方式和款项安全', goal: '讲清顺丰上门与分段付款', strategy: '顺丰取件+预付款+检测后尾款',
         scripts: [
-            { label: '截图原话（50%）', badge: 'recommended', text: '距离有点远，我们可以安排顺丰上门回收的哈，当面取件、当面打款，全程不耽误您的时间。因为是顺丰上门回收，我们只能先打50%预付款给您，然后我们收到机器检测没问题的话，再给您打尾款，可以吧？', note: '常规预付款为50%；如用60%或70%，必须按实际批准比例修改' }
+            { label: '顺丰揽收后打款（50%）', badge: 'recommended', text: '距离有点远，我们可以安排顺丰上门回收。快递员上门取件后，待顺丰显示揽收信息，我们立即通知财务给您支付50%预付款；收到机器检测没问题后，再给您支付尾款，可以吧？', note: '快递员只负责取件，不参与收付款；如用60%或70%，必须按实际批准比例修改' }
         ],
-        warnings: ['不要把70%说成常规比例', '客户未确认到账前不要安排交机'], tips: ['一般50%', '部分订单可60%', '70%必须特别申请']
+        warnings: ['不要把70%说成常规比例', '未看到顺丰揽收信息前不要通知财务打款'], tips: ['一般50%', '部分订单可60%', '70%必须特别申请']
     },
     {
         id: 'SX-006', bucket: 'deal', category: 'trust', scene: '视频质检与不满意免费寄回',
@@ -2086,10 +2086,10 @@ const practicalScenarioData = [
         warnings: ['未批准不得按70%申请打款', '不得把申请中说成已通过'], tips: ['保留特批记录', '在打款模板中写明批准结果']
     },
     {
-        id: 'SX-010', bucket: 'deal', category: 'deal', scene: '先行打款法律声明与客户确认',
-        customerType: '进入回收流程客户', psychology: '准备接受先行打款和顺丰取件', goal: '明确设备来源、申报真实性和违约责任', strategy: '完整发送+@客户+要求明确回复',
+        id: 'SX-010', bucket: 'deal', category: 'deal', scene: '顺丰揽收后发送条款并让客户确认',
+        customerType: '顺丰已经揽收的客户', psychology: '设备已完成现场视频核验并产生揽收信息', goal: '明确设备来源、申报真实性和违约责任', strategy: '设备汇总+完整条款+@客户+要求明确回复',
         scripts: [
-            { label: '完整声明', badge: 'recommended', text: '您好，本次设备回收我们将优先为您先行打款，随后安排顺丰上门为您取件。\n请您知悉：您所出售的设备必须保证来源合法，无权属纠纷，非赃机、假机、组装翻新机，设备实际情况与申报信息完全相符。\n若存在货不对板、拒不寄件、售卖假机或赃机等情况，我方将直接向公安机关报案处理，追究您全部法律责任。\n请您回复：本人同意遵守全部条款，确认无误后我们即刻为您安排放款。\n\n@客户', note: '必须完整发送并取得明确回复' }
+            { label: '完整声明', badge: 'recommended', text: '您好，本次设备已由顺丰揽收。待您确认以下条款、质检查验及身份验证完成后，我们将通知财务为您支付预付款。\n请您知悉：您所出售的设备必须保证来源合法，无权属纠纷，非赃机、假机、组装翻新机，设备实际情况与申报信息完全相符。\n若存在货不对板、售卖假机或赃机等情况，我方将直接向公安机关报案处理，追究您全部法律责任。\n请您回复：本人同意遵守全部条款。\n\n@客户', note: '先发送本单型号、内存、电池、序列号、IMEI1、IMEI2和报价，再完整发送本条款并取得明确回复' }
         ],
         warnings: ['“收到”“好的”不等于明确同意全部条款'], tips: ['保存客户确认记录']
     },
@@ -2106,10 +2106,10 @@ const practicalScenarioData = [
         id: 'SX-012', bucket: 'deal', category: 'pickup', scene: '恢复出厂设置与抹掉iPhone',
         customerType: '准备交机客户', psychology: '不知道恢复出厂设置入口和操作步骤', goal: '退出账号并清除设备内容', strategy: '按设置路径逐步操作',
         scripts: [
-            { label: '简短引导', badge: 'recommended', text: '你先恢复出厂模式。\n\n打开手机设置，点到“通用”。', note: '客户问入口时先这样引导' },
+            { label: '简短引导', badge: 'recommended', text: '请先把IMEI1拍清楚发给我，我们需要用于查询鸭宝，确认是否存在监管或ID锁等情况。资料确认后，再按步骤恢复出厂设置。\n\n打开手机设置，点到“通用”。', note: '先留存IMEI1，再指导还原；完成后把客户拉入本单群' },
             { label: '完整操作步骤', badge: 'alternative', text: '1. 打开【设置】—【通用】—【传输或还原iPhone】\n2. 选择【抹掉所有内容和设置】\n3. 系统提示备份，不需要备份时点【不备份并继续】\n4. 输入锁屏密码验证；有屏幕使用时间密码时需额外输入\n5. 输入Apple ID密码关闭“查找”功能，点【继续】\n6. 若手机有eSIM，卖机选择抹掉eSIM，自用则保留\n7. 最后点击红色【抹掉iPhone】，等待自动重启并清除\n8. 完成后开机显示Hello激活界面', note: '操作前提醒客户自行备份需要保留的数据' }
         ],
-        warnings: ['客户数据未备份前不要催促直接抹掉', '确认Apple ID已退出'], tips: ['取出SIM卡', '开机显示Hello界面后再交机']
+        warnings: ['客户数据未备份前不要催促直接抹掉', '确认Apple ID已退出', 'IMEI1未拍清楚前不要遗漏鸭宝查询'], tips: ['取出SIM卡', '开机显示Hello界面后拉群等待顺丰']
     },
     {
         id: 'SX-013', bucket: 'inquiry', category: 'collect', scene: '索要序列号、IMEI和维修情况',
@@ -2121,13 +2121,13 @@ const practicalScenarioData = [
         warnings: ['IMEI不要误写成IMEL'], tips: ['双卡设备核对IMEI1和IMEI2']
     },
     {
-        id: 'SX-014', bucket: 'deal', category: 'pickup', scene: '索要详细地址并安排顺丰时间',
-        customerType: '预付款已确认客户', psychology: '需要安排取件并协调时间', goal: '收齐地址和时间，预约顺丰', strategy: '先确认到账+再索地址+协调上门时间',
+        id: 'SX-014', bucket: 'deal', category: 'pickup', scene: '索要详细定位、联系方式并安排顺丰',
+        customerType: '已经确认回收的客户', psychology: '需要先补齐取件资料，再进入还原、拉群和顺丰上门流程', goal: '收齐详细定位、地址、联系人、电话和时间', strategy: '确认回收意向+索取完整取件资料+还原拉群+预约顺丰',
         scripts: [
-            { label: '索要地址', badge: 'recommended', text: '老板，你发一下你的详细地址，我等一下叫顺丰。', note: '同时确认联系人、电话和方便时间' },
-            { label: '时间协调', badge: 'alternative', text: '老板，顺丰上门前会联系您。您方便的时间告诉我，我按时间安排。', note: '截图中客户提出3点前或3点后有事的场景' }
+            { label: '索要完整取件资料', badge: 'recommended', text: '老板，确定回收的话，麻烦先发一下您的详细定位、详细地址、联系人、联系电话和方便取件的时间。详细定位是为了让顺丰快递员能够准确找到您。资料收齐后，我们再进入手机还原、拉群和顺丰上门取件流程。', note: '定位、地址、联系人、电话和时间需要逐项确认完整' },
+            { label: '顺丰联系顺序', badge: 'alternative', text: '顺丰到达后会先联系我们，我们再把您本单的联系方式提供给顺丰，由快递员联系您。快递员到场后，我们会视频核对序列号和设备信息。', note: '快递员只负责联系客户、现场取件和揽收，不参与收付款' }
         ],
-        warnings: ['客户确认预付款到账前，不安排交机'], tips: ['预约后补录顺丰单号']
+        warnings: ['详细定位和联系方式未收齐前不要遗漏取件信息', '还原、IMEI1和鸭宝查询未完成前不要遗漏核验', '不要把其他客户的联系方式发给快递员'], tips: ['详细定位用于帮助快递员准确找到客户', '顺丰到场后视频验机', '确认揽收后补录顺丰单号']
     },
     {
         id: 'SX-015', bucket: 'deal', category: 'deal', scene: '请质检师查验时发送鸭宝检测报告',
@@ -2135,20 +2135,39 @@ const practicalScenarioData = [
         scripts: [
             { label: '发给质检师', badge: 'recommended', text: '@通讯猫质检员 请查验，鸭宝检测报告一并发送，请结合设备型号、序列号、IMEI和客户申报信息核对。', note: '鸭宝检测报告只发给质检师，不发给快递员' }
         ],
-        warnings: ['鸭宝检测报告不要发给快递员', '信息不一致先交由质检师确认'], tips: ['请质检师查验时把鸭宝检测报告一起发']
+        warnings: ['鸭宝检测报告不要发给快递员', '信息不一致先交由质检师确认'], tips: ['顺丰揽收且客户确认条款后，再请质检师查验', '请质检师查验时把鸭宝检测报告一起发']
+    },
+    {
+        id: 'SX-016', bucket: 'deal', category: 'pickup', scene: '顺丰到场后视频验机并确认揽收',
+        customerType: '顺丰已经到场的客户', psychology: '需要确认现场机器就是申报回收的机器', goal: '视频核对串码、还原状态和外观后再让顺丰揽收', strategy: '顺丰先联系我们+提供本单联系方式+视频核验+确认揽收',
+        scripts: [
+            { label: '现场视频验机', badge: 'recommended', text: '老板，顺丰师傅到了以后我们视频确认一下：请展示手机序列号、IMEI1和还原后的开机界面，再核对一下屏幕、边框和外观。确认是本次申报回收的手机且没有问题后，再让顺丰师傅揽收。', note: '确认顺丰产生揽收信息后，才进入条款、质检、身份验证和申请打款流程' }
+        ],
+        warnings: ['视频核验未完成不要直接确认揽收', '快递员不参与收付款', '鸭宝报告不发给快递员'], tips: ['保存本单序列号和IMEI1核对记录', '确认揽收状态和顺丰单号']
+    },
+    {
+        id: 'SX-017', bucket: 'deal', category: 'collect', scene: '拉群后发送机况聊天记录和图片',
+        customerType: '已经进入本单回收群的客户', psychology: '质检员需要通过群内原始图片核对申报机况', goal: '把本单机况证据一次发齐', strategy: '外观图片+屏幕情况+关于本机+序列号+IMEI1/2图片',
+        scripts: [
+            { label: '群内资料清单', badge: 'recommended', text: '本单机况资料如下，请质检员查验：\n1. 手机正面、背面和四周边框图片\n2. 屏幕是否存在磕碰、划痕、暗花的图片和说明\n3. 序列号图片\n4. “关于本机”页面图片\n5. IMEI1图片\n6. IMEI2图片（没有则注明无）\n\n@通讯猫质检员 请查验', note: '将客户前面发送的原始聊天记录和机况图片转发到本单群，主要供质检员查看' }
+        ],
+        warnings: ['不要漏发屏幕和四周边框图片', '不要只发文字而不发原始图片', '机况图片不上传或保存在本网页'], tips: ['图片要清晰并能对应本单设备', '后续请质检时结合鸭宝报告一起核对']
     }
 ];
 
 const practicalFlowData = [
-    { title: '收集设备资料', desc: '外观图片、电池健康度、关于本机、内存及维修情况' },
-    { title: '估价与议价', desc: '报初价；客户议价时先问心理价位，再申请' },
-    { title: '发送条款并@客户', desc: '完整发送先行打款声明，取得明确同意回复' },
-    { title: '客户回复后请质检', desc: '型号、内存、电池、序列号、IMEI1/2、报价和鸭宝检测报告，@通讯猫质检员' },
-    { title: '身份核验', desc: '索要身份证照片，允许标注专用水印' },
-    { title: '确定预付款比例', desc: '常规50%；部分60%；70%必须特别申请并获批' },
-    { title: '申请打款并确认到账', desc: '核对金额，@通讯猫；客户明确回复已收到' },
-    { title: '安排顺丰并登记', desc: '收地址时间、预约顺丰、补单号并发回收登记' },
-    { title: '现场查验与交机', desc: '串码核对、退出ID、恢复出厂、顺丰揽收；鸭宝报告不发给快递员' },
+    { title: '了解设备机况', desc: '核对机型、型号、内存、电池健康度、屏幕边框刮碰、ID能否正常退出、序列号、IMEI1/2和维修情况' },
+    { title: '查询风险并报价', desc: '使用IMEI1查询鸭宝，确认是否存在监管或ID锁等情况；根据机况报价并确认客户回收意向' },
+    { title: '收集定位和联系方式', desc: '客户确定回收后，收集详细定位、详细地址、联系人、联系电话和方便取件时间；详细定位用于帮助快递员准确找到客户' },
+    { title: '还原手机并拉群', desc: '先拍清楚IMEI1，再退出ID、恢复出厂；完成后把客户拉入本单回收群' },
+    { title: '群内发送机况聊天记录', desc: '转发手机正背面和四周、屏幕磕碰/划痕/暗花、序列号、关于本机、IMEI1和IMEI2图片；主要供质检员查看，网页不保存图片' },
+    { title: '安排顺丰上门', desc: '使用已确认的详细定位和取件资料预约；顺丰到达后先联系我们，再由我们向对应快递员提供本单客户联系方式' },
+    { title: '视频验机并确认揽收', desc: '视频核对序列号、IMEI1、还原状态和外观；没有问题后让顺丰揽收，并确认揽收信息和单号' },
+    { title: '发送设备汇总和条款', desc: '揽收后发送型号、内存、电池、序列号、IMEI1、IMEI2和报价，再完整发送条款并@客户确认' },
+    { title: '客户确认后请质检', desc: '再次发送设备信息和鸭宝检测报告，@通讯猫质检员 请查验' },
+    { title: '完成身份验证', desc: '索要身份证照片；客户担心隐私时允许标注“仅限通讯猫公司回收登记使用”' },
+    { title: '申请预付款并确认到账', desc: '按本单比例生成申请打款模板并@通讯猫；客户明确回复已经收到款项' },
+    { title: '发送回收登记', desc: '客户到账后发送回收人员、型号、内存、电池、序列号、顺丰单号、预付款和无差异尾款' },
     { title: '到货检测与尾款', desc: '视频检测；无差异付尾款，有差异先沟通确认' }
 ];
 
@@ -2192,7 +2211,7 @@ function practicalTemplates() {
     const quoteText = a.quote ? prCompact(a.quote) : '[报价]';
     const approval = a.rate === 70 ? '\n70%特别申请：[填写批准结果/批准人]' : a.rate === 60 ? '\n60%适用规则：[填写确认结果]' : '';
     return {
-        quality: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\nIMEI1：${prValue('prImei1')}\nIMEI2：${prValue('prImei2', '无/待确认')}\n报价：${quoteText}元\n\n@通讯猫质检员 请查验`,
+        quality: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\nIMEI1：${prValue('prImei1')}\nIMEI2：${prValue('prImei2', '无/待确认')}\n报价：${quoteText}元\n机况聊天记录和图片：已发/待发\n鸭宝检测报告：已附/待附\n\n@通讯猫质检员 请查验`,
         payment: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n报价：${quoteText}元\n预付款：${a.rate}%${approval}\n${quoteText} × ${a.rate}% = ${prAmountText(a.prepay)}元\n\n麻烦打款 @通讯猫`,
         record: `回收人员：${prValue('prStaff', '林元伟')}\n型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\n顺丰单号：${prValue('prSf', '待填写')}\n预付款：${prAmountText(a.prepay)}元\n检测后无差异尾款：${prAmountText(a.balance)}元`,
         balance: `设备到货检测无差异，请安排尾款。\n\n型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n总报价：${quoteText}元\n已付预付款：${prAmountText(a.prepay)}元\n应付尾款：${prAmountText(a.balance)}元\n顺丰单号：${prValue('prSf')}\n\n麻烦打款 @通讯猫`
