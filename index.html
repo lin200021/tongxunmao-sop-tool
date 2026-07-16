@@ -159,6 +159,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 .psop-rule-pill{padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);font-size:11px}
 .psop-alert{padding:13px 15px;border-radius:12px;margin:0 0 16px;border:1px solid #f1d08b;background:#fff8e7;color:#754400;font-size:13px}
 .psop-alert strong{color:#9a5700}
+.psop-orderbar{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(260px,1.2fr) auto;gap:12px;align-items:end;margin:0 0 14px;padding:14px 16px;border:1px solid #bfdbfe;border-radius:13px;background:#f8fbff}
+.psop-orderbar .psop-actions{margin:0;align-self:end}
+.psop-order-note{grid-column:1/-1;color:var(--gray-500);font-size:10px}
+.psop-guard{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:12px 14px;border:1px solid #fcd34d;border-radius:12px;background:#fffbeb}
+.psop-guard.ready{border-color:#86efac;background:#f0fdf4}
+.psop-guard-title{min-width:150px}
+.psop-guard-title strong{display:block;font-size:13px;color:#92400e}
+.psop-guard.ready .psop-guard-title strong{color:#087f5b}
+.psop-guard-title span{font-size:10px;color:var(--gray-500)}
+.psop-guard-items{display:flex;flex:1;flex-wrap:wrap;gap:6px}
+.psop-guard-item{padding:5px 8px;border:1px solid #fcd34d;border-radius:99px;background:#fff;color:#92400e;font-size:10px;font-weight:700}
+.psop-guard-item.done{border-color:#86efac;background:#f0fdf4;color:#087f5b}
+.psop-device-note{grid-column:1/-1;padding:10px 12px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:11px;line-height:1.65}
+.psop-device-note.danger{background:#fef2f2;border-color:#fca5a5;color:#b91c1c;font-weight:700}
+.psop-device-field.hidden{display:none}
+.psop-device-guide{margin-top:10px;padding:10px 12px;border-left:3px solid #60a5fa;border-radius:0 9px 9px 0;background:#f8fbff;color:var(--gray-600);font-size:11px;line-height:1.65}
 .psop-flowline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}
 .psop-flow-chip{padding:11px 9px;border:1px solid var(--gray-200);border-radius:11px;background:#fff;color:#4b5563;font-size:12px;font-weight:600;text-align:center;cursor:pointer;transition:.18s}
 .psop-flow-chip:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
@@ -217,8 +233,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 .psop-progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:11px;color:var(--gray-500)}
 .psop-progress-track{flex:1;height:6px;border-radius:99px;background:var(--gray-200);overflow:hidden}
 .psop-progress-fill{height:100%;width:0;background:var(--success);transition:width .2s}
-@media(max-width:1100px){.psop-flowline{grid-template-columns:repeat(3,minmax(0,1fr))}.psop-grid{grid-template-columns:1fr}.psop-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.psop-flowline{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-form{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-scenario-grid,.psop-rules{grid-template-columns:1fr}.psop-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-entry{align-items:flex-start;flex-direction:column}.psop-money{grid-template-columns:1fr}}
+@media(max-width:1100px){.psop-orderbar{grid-template-columns:1fr 1fr}.psop-orderbar .psop-actions,.psop-order-note{grid-column:1/-1}.psop-flowline{grid-template-columns:repeat(3,minmax(0,1fr))}.psop-grid{grid-template-columns:1fr}.psop-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.psop-orderbar{grid-template-columns:1fr}.psop-orderbar .psop-actions,.psop-order-note{grid-column:auto}.psop-guard{align-items:flex-start;flex-direction:column}.psop-flowline{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-form{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-scenario-grid,.psop-rules{grid-template-columns:1fr}.psop-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.psop-entry{align-items:flex-start;flex-direction:column}.psop-money{grid-template-columns:1fr}}
 @media(max-width:460px){.psop-form{grid-template-columns:1fr}.psop-field.wide{grid-column:span 1}.psop-flowline{grid-template-columns:1fr}.psop-gallery{grid-template-columns:1fr}}
 /* TXM_PRACTICAL_CSS_END */
 </style>
@@ -328,6 +344,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 
 <div class="psop-alert"><strong>当前口径提醒：</strong>原工具中的历史60%话术暂时保留；实际操作预付款通常为50%，部分订单可到60%，70%必须先特别申请并获批。实际顺序为“了解机况并报价 → 收集客户详细定位和联系方式 → 客户还原并提交IMEI1 → 拉群 → 发送机况聊天记录和图片 → 安排顺丰 → 视频验机后确认揽收 → 发送条款让客户确认 → @质检员查验 → 身份验证 → 申请预付款 → 客户到账 → 回收登记”。群内图片主要供质检员查看，不在本网页展示或保存；快递员只负责取件，不参与收付款。</div>
 
+<div class="psop-orderbar">
+<div class="psop-field"><label for="prOrderSelect">正在处理的订单</label><select id="prOrderSelect"></select></div>
+<div class="psop-field"><label for="prOrderName">本单名称 / 客户称呼</label><input id="prOrderName" placeholder="例如：张老板-17PM"></div>
+<div class="psop-actions"><button class="btn btn-primary btn-sm" type="button" id="prNewOrder">＋ 新建本单</button><button class="btn btn-secondary btn-sm" type="button" id="prSaveOrder">保存本单</button></div>
+<div class="psop-order-note">多订单资料仅保存在当前电脑的浏览器中，不会上传到网页服务器；请勿在这里录入或保存身份证照片、客户图片等敏感资料。</div>
+</div>
+
 <div class="psop-progress-row">
 <span id="practicalNow">当前：第1步 了解设备机况</span>
 <div class="psop-progress-track"><div class="psop-progress-fill" id="practicalProgressFill"></div></div>
@@ -335,6 +358,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 <button class="btn btn-secondary btn-sm" type="button" id="resetPracticalProgress">重置</button>
 </div>
 <div class="psop-flowline" id="practicalFlowline"></div>
+<div class="psop-guard" id="prPaymentGuard"><div class="psop-guard-title"><strong id="prPaymentGuardTitle">暂不可申请打款</strong><span>按流程点亮下面四项</span></div><div class="psop-guard-items" id="prPaymentGuardItems"></div></div>
 
 <div class="psop-grid">
 <div class="psop-panel">
@@ -342,16 +366,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 <div class="psop-panel-body">
 <div class="psop-form">
 <div class="psop-field"><label for="prStaff">回收人员</label><input id="prStaff" value="林元伟"></div>
-<div class="psop-field wide"><label for="prModel">型号</label><input id="prModel" placeholder="如：苹果17 Pro Max"></div>
-<div class="psop-field"><label for="prStorage">内存</label><input id="prStorage" placeholder="如：512G"></div>
-<div class="psop-field"><label for="prBattery">电池</label><input id="prBattery" placeholder="如：92%"></div>
-<div class="psop-field"><label for="prSerial">序列号</label><input id="prSerial" placeholder="填写序列号"></div>
-<div class="psop-field"><label for="prImei1">IMEI1</label><input id="prImei1" placeholder="填写IMEI1"></div>
-<div class="psop-field"><label for="prImei2">IMEI2</label><input id="prImei2" placeholder="没有可写无"></div>
+<div class="psop-field"><label for="prDeviceType">回收品类</label><select id="prDeviceType"><option value="phone" selected>手机</option><option value="laptop">笔记本</option><option value="tablet">平板</option><option value="watch">手表</option><option value="camera">相机</option></select></div>
+<div class="psop-field wide"><label for="prModel" id="prModelLabel">型号</label><input id="prModel" placeholder="如：苹果17 Pro Max"></div>
+<div class="psop-field psop-device-field" data-pr-types="phone,tablet,laptop"><label for="prStorage">内存 / 容量</label><input id="prStorage" placeholder="如：512G / 16G"></div>
+<div class="psop-field psop-device-field" data-pr-types="phone,tablet"><label for="prBattery">电池健康度</label><input id="prBattery" placeholder="如：92%"></div>
+<div class="psop-field psop-device-field" data-pr-types="phone,tablet,laptop"><label for="prSerial">序列号</label><input id="prSerial" placeholder="填写序列号"></div>
+<div class="psop-field psop-device-field" data-pr-types="phone,tablet"><label for="prImei1">IMEI1</label><input id="prImei1" placeholder="填写IMEI1"></div>
+<div class="psop-field psop-device-field" data-pr-types="phone,tablet"><label for="prImei2">IMEI2</label><input id="prImei2" placeholder="没有可写无"></div>
+<div class="psop-field psop-device-field" data-pr-types="phone,tablet"><label for="prAccountExit">账号能否正常退出</label><select id="prAccountExit"><option value="">待确认</option><option value="可以正常退出">可以正常退出</option><option value="不能正常退出">不能正常退出</option></select></div>
+<div class="psop-field psop-device-field" data-pr-types="phone,tablet,watch,camera"><label for="prAppearance">外观成色</label><input id="prAppearance" placeholder="屏幕、边框、机身划痕磕碰情况"></div>
+<div class="psop-field psop-device-field" data-pr-types="laptop,watch,camera"><label for="prPurchaseYear">购买年份</label><input id="prPurchaseYear" type="number" min="1980" max="2100" placeholder="如：2022"></div>
+<div class="psop-field psop-device-field" data-pr-types="laptop"><label for="prCpu">处理器</label><input id="prCpu" placeholder="如：i7-12700H"></div>
+<div class="psop-field psop-device-field" data-pr-types="laptop"><label for="prDisk">硬盘</label><input id="prDisk" placeholder="如：1TB SSD"></div>
+<div class="psop-field psop-device-field" data-pr-types="laptop"><label for="prGpu">显卡</label><input id="prGpu" placeholder="如：RTX 3060"></div>
+<div class="psop-field psop-device-field" data-pr-types="laptop"><label for="prLaptopCondition">机器状态</label><select id="prLaptopCondition"><option value="正常使用">正常使用</option><option value="报废">报废</option></select></div>
+<div class="psop-field psop-device-field" data-pr-types="watch"><label for="prMaterial">材质</label><input id="prMaterial" placeholder="如：精钢 / 黄金 / 陶瓷"></div>
+<div class="psop-field psop-device-field" data-pr-types="watch,camera"><label for="prServiceHistory">维修 / 进水情况</label><input id="prServiceHistory" placeholder="手表请同时说明是否抛光"></div>
+<div class="psop-field psop-device-field" data-pr-types="watch,camera"><label for="prFunctionStatus">功能状态</label><input id="prFunctionStatus" placeholder="走时或各项功能是否正常"></div>
+<div class="psop-field psop-device-field" data-pr-types="watch"><label for="prAccessories">附件</label><input id="prAccessories" placeholder="保卡、盒子、发票、备用表节"></div>
+<div class="psop-field psop-device-field" data-pr-types="camera"><label for="prShutterCount">快门次数</label><input id="prShutterCount" placeholder="填写快门次数"></div>
+<div class="psop-field psop-device-field" data-pr-types="camera"><label for="prLensModel">镜头型号</label><input id="prLensModel" placeholder="不带镜头可写无"></div>
+<div class="psop-field psop-device-field" data-pr-types="camera"><label for="prLensCondition">镜头情况</label><input id="prLensCondition" placeholder="发霉、起雾、划痕情况"></div>
 <div class="psop-field"><label for="prSf">顺丰单号</label><input id="prSf" placeholder="预约后填写"></div>
 <div class="psop-field"><label for="prQuote">报价（元）</label><input id="prQuote" type="number" min="0" step="0.01" placeholder="如：9300"></div>
 <div class="psop-field"><label for="prRate">预付款比例</label><select id="prRate"><option value="50" selected>50%（常规）</option><option value="55">55%</option><option value="60">60%（部分订单）</option><option value="65">65%</option><option value="70">70%（特别申请）</option></select><div class="psop-field-note" id="prRateNote">常规订单按50%执行</div></div>
+<div class="psop-device-note" id="prDeviceEligibility"></div>
 </div>
+<div class="psop-device-guide" id="prDeviceGuide"></div>
 <div class="psop-actions"><button class="btn btn-secondary btn-sm" type="button" id="prLoadExample">载入9300元/70%示例</button><button class="btn btn-secondary btn-sm" type="button" id="prClearOrder">清空本单</button></div>
 </div>
 </div>
@@ -361,7 +402,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 <div class="psop-panel-body">
 <div class="psop-money"><div class="psop-money-item"><span>总报价</span><strong id="prTotalMoney">¥0</strong></div><div class="psop-money-item"><span>预付款</span><strong id="prPrepayMoney">¥0</strong></div><div class="psop-money-item"><span>无差异尾款</span><strong id="prBalanceMoney">¥0</strong></div></div>
 <div class="psop-formula" id="prFormula">报价 × 50% = 预付款</div>
-<div class="psop-template-tabs"><button class="psop-mini-tab active" type="button" data-pr-template="quality">质检查验</button><button class="psop-mini-tab" type="button" data-pr-template="payment">申请打款</button><button class="psop-mini-tab" type="button" data-pr-template="record">回收登记</button><button class="psop-mini-tab" type="button" data-pr-template="balance">尾款申请</button></div>
+<div class="psop-template-tabs"><button class="psop-mini-tab" type="button" data-pr-template="collect">客户索资料</button><button class="psop-mini-tab active" type="button" data-pr-template="quality">质检查验</button><button class="psop-mini-tab" type="button" data-pr-template="payment">申请打款</button><button class="psop-mini-tab" type="button" data-pr-template="record">回收登记</button><button class="psop-mini-tab" type="button" data-pr-template="balance">尾款申请</button></div>
 <div class="psop-template" id="prTemplateOutput"></div>
 <div class="psop-actions"><button class="btn btn-primary btn-sm" type="button" id="copyPrTemplate">复制当前模板</button></div>
 </div>
@@ -2176,10 +2217,114 @@ practicalScenarioData.forEach(item => practicalBuckets[item.bucket].push(item));
 
 let practicalTemplateType = 'quality';
 let practicalProgress = new Set();
-try {
-    const saved = JSON.parse(localStorage.getItem('txm_practical_progress') || '[]');
-    if (Array.isArray(saved)) practicalProgress = new Set(saved);
-} catch (e) {}
+let practicalOrders = [];
+let activePracticalOrderId = '';
+let practicalLoadingOrder = false;
+const practicalOrderFieldIds = ['prStaff','prDeviceType','prModel','prStorage','prBattery','prSerial','prImei1','prImei2','prAccountExit','prAppearance','prPurchaseYear','prCpu','prDisk','prGpu','prLaptopCondition','prMaterial','prServiceHistory','prFunctionStatus','prAccessories','prShutterCount','prLensModel','prLensCondition','prSf','prQuote','prRate'];
+const practicalDeviceNames = { phone: '手机', laptop: '笔记本', tablet: '平板', watch: '手表', camera: '相机' };
+const practicalCollectionScripts = {
+    phone: '老板，麻烦发一下手机的具体型号、内存、电池健康度、屏幕和四周边框有没有划痕磕碰，以及账号能否正常退出。\n\n另外请截图提供“关于本机”页面、序列号、IMEI1和IMEI2，我这边给您做初步估价。',
+    laptop: '老板，麻烦发一下笔记本的品牌型号、购买年份、内存、处理器、硬盘、显卡，以及外观和功能情况，我这边给您做初步估价。\n\n请注意：2018年以前的笔记本不收，报废机不收。',
+    tablet: '老板，麻烦发一下平板的品牌和具体型号、内存、电池健康度、屏幕和四周边框有没有划痕磕碰，以及账号能否正常退出。\n\n另外请发“关于本机”页面、序列号和IMEI截图（Wi-Fi版没有IMEI请注明），我这边给您做初步估价。',
+    watch: '麻烦发一下手表的品牌、具体型号、购买年份、材质、外观成色，以及是否维修、进水或抛光过。\n\n另外请说明走时和各项功能是否正常，有没有保卡、盒子、发票和备用表节，再拍一下手表正面、背面、侧面、表扣和附件照片，我这边给您做初步估价。',
+    camera: '麻烦发一下相机的品牌型号、购买年份、快门次数、机身成色、是否维修或进水、功能是否正常。\n\n如果带镜头，也请发镜头型号，并说明有没有发霉、起雾、划痕。\n\n另外再拍一下机身正面、背面、底部、卡口、屏幕和配件照片，我这边给您做初步估价。'
+};
+
+function prEscape(text) {
+    return String(text).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+}
+
+function practicalDeviceType() {
+    const el = document.getElementById('prDeviceType');
+    return el && practicalDeviceNames[el.value] ? el.value : 'phone';
+}
+
+function capturePracticalFields() {
+    const fields = {};
+    practicalOrderFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) fields[id] = el.value;
+    });
+    return fields;
+}
+
+function persistPracticalOrders() {
+    try {
+        localStorage.setItem('txm_practical_orders_v1', JSON.stringify(practicalOrders));
+        localStorage.setItem('txm_practical_active_order_v1', activePracticalOrderId);
+    } catch (e) {}
+}
+
+function renderPracticalOrderSelect() {
+    const select = document.getElementById('prOrderSelect');
+    if (!select) return;
+    select.innerHTML = practicalOrders.map(order => `<option value="${prEscape(order.id)}">${prEscape(order.name || '未命名本单')}</option>`).join('');
+    select.value = activePracticalOrderId;
+}
+
+function saveActivePracticalOrder(silent = true) {
+    if (practicalLoadingOrder || !activePracticalOrderId) return;
+    const order = practicalOrders.find(item => item.id === activePracticalOrderId);
+    if (!order) return;
+    order.name = String(document.getElementById('prOrderName').value || '').trim() || '未命名本单';
+    order.fields = capturePracticalFields();
+    order.progress = [...practicalProgress];
+    persistPracticalOrders();
+    renderPracticalOrderSelect();
+    if (!silent) showToast('本单已保存在当前电脑');
+}
+
+function applyPracticalOrder(order) {
+    if (!order) return;
+    practicalLoadingOrder = true;
+    document.getElementById('prOrderName').value = order.name || '未命名本单';
+    practicalOrderFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const defaults = { prStaff: '林元伟', prDeviceType: 'phone', prRate: '50', prLaptopCondition: '正常使用' };
+        el.value = order.fields && order.fields[id] !== undefined ? order.fields[id] : (defaults[id] || '');
+    });
+    practicalProgress = new Set(Array.isArray(order.progress) ? order.progress : []);
+    practicalLoadingOrder = false;
+    renderPracticalDeviceFields();
+    renderPracticalFlow();
+    renderPracticalOrder();
+}
+
+function initPracticalOrders() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('txm_practical_orders_v1') || '[]');
+        if (Array.isArray(saved)) practicalOrders = saved.filter(item => item && item.id);
+    } catch (e) {}
+    if (!practicalOrders.length) {
+        let oldProgress = [];
+        try {
+            const savedProgress = JSON.parse(localStorage.getItem('txm_practical_progress') || '[]');
+            if (Array.isArray(savedProgress)) oldProgress = savedProgress;
+        } catch (e) {}
+        const id = 'order-' + Date.now().toString(36);
+        practicalOrders = [{ id, name: '本单1', fields: capturePracticalFields(), progress: oldProgress }];
+        activePracticalOrderId = id;
+    } else {
+        activePracticalOrderId = localStorage.getItem('txm_practical_active_order_v1') || practicalOrders[0].id;
+        if (!practicalOrders.some(item => item.id === activePracticalOrderId)) activePracticalOrderId = practicalOrders[0].id;
+    }
+    persistPracticalOrders();
+    renderPracticalOrderSelect();
+    applyPracticalOrder(practicalOrders.find(item => item.id === activePracticalOrderId));
+}
+
+function createPracticalOrder() {
+    saveActivePracticalOrder(true);
+    const id = 'order-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    const order = { id, name: `新订单${practicalOrders.length + 1}`, fields: { prStaff: '林元伟', prDeviceType: 'phone', prRate: '50', prLaptopCondition: '正常使用' }, progress: [] };
+    practicalOrders.push(order);
+    activePracticalOrderId = id;
+    persistPracticalOrders();
+    renderPracticalOrderSelect();
+    applyPracticalOrder(order);
+    showToast('已新建一单，可以直接填写');
+}
 
 function prValue(id, fallback = '[填写]') {
     const el = document.getElementById(id);
@@ -2206,19 +2351,76 @@ function prAmountText(n) {
     return prAmounts().quote ? prCompact(n) : '[自动计算]';
 }
 
+function renderPracticalDeviceFields() {
+    const type = practicalDeviceType();
+    document.querySelectorAll('[data-pr-types]').forEach(el => {
+        const visible = String(el.dataset.prTypes || '').split(',').includes(type);
+        el.classList.toggle('hidden', !visible);
+    });
+    const modelLabel = document.getElementById('prModelLabel');
+    modelLabel.textContent = type === 'phone' ? '型号' : '品牌 / 具体型号';
+    const modelInput = document.getElementById('prModel');
+    const placeholders = { phone: '如：苹果17 Pro Max', laptop: '如：联想拯救者 Y9000P', tablet: '如：iPad Pro 11英寸', watch: '如：劳力士日志型 126334', camera: '如：索尼 A7M4' };
+    modelInput.placeholder = placeholders[type];
+    const guide = document.getElementById('prDeviceGuide');
+    guide.textContent = practicalCollectionScripts[type];
+    const eligibility = document.getElementById('prDeviceEligibility');
+    eligibility.className = 'psop-device-note';
+    if (type === 'laptop') {
+        const year = Number(document.getElementById('prPurchaseYear').value) || 0;
+        const condition = document.getElementById('prLaptopCondition').value;
+        if (year && year < 2018) {
+            eligibility.className += ' danger';
+            eligibility.textContent = '不收：这台笔记本是2018年以前的机器。';
+        } else if (condition === '报废') {
+            eligibility.className += ' danger';
+            eligibility.textContent = '不收：报废笔记本不回收。';
+        } else {
+            eligibility.textContent = '笔记本收机要求：2018年以前的不收，报废的不收；报价前核对型号、年份、内存、处理器、硬盘和显卡。';
+        }
+    } else if (type === 'camera') {
+        eligibility.textContent = '相机估价重点：品牌型号、年份、快门次数、机身成色、维修进水、功能、镜头和照片资料。';
+    } else if (type === 'watch') {
+        eligibility.textContent = '手表估价重点：品牌型号、年份、材质、成色、维修进水抛光、走时功能和附件。';
+    } else if (type === 'tablet') {
+        eligibility.textContent = '平板先按手机类资料核对；Wi-Fi版没有IMEI时请明确注明。';
+    } else {
+        eligibility.textContent = '手机重点核对型号、内存、电池、外观、账号退出、序列号和IMEI，并使用IMEI1查询风险。';
+    }
+}
+
+function practicalDeviceSummaryLines() {
+    const type = practicalDeviceType();
+    const common = [`品类：${practicalDeviceNames[type]}`, `型号：${prValue('prModel')}`];
+    if (type === 'laptop') return [...common, `年份：${prValue('prPurchaseYear')}`, `内存：${prValue('prStorage')}`, `处理器：${prValue('prCpu')}`, `硬盘：${prValue('prDisk')}`, `显卡：${prValue('prGpu')}`, `机器状态：${prValue('prLaptopCondition')}`];
+    if (type === 'watch') return [...common, `年份：${prValue('prPurchaseYear')}`, `材质：${prValue('prMaterial')}`, `外观成色：${prValue('prAppearance')}`, `维修/进水/抛光：${prValue('prServiceHistory')}`, `走时和功能：${prValue('prFunctionStatus')}`, `保卡盒子发票及表节：${prValue('prAccessories')}`];
+    if (type === 'camera') return [...common, `年份：${prValue('prPurchaseYear')}`, `快门次数：${prValue('prShutterCount')}`, `机身成色：${prValue('prAppearance')}`, `维修/进水：${prValue('prServiceHistory')}`, `功能：${prValue('prFunctionStatus')}`, `镜头型号：${prValue('prLensModel', '无')}`, `镜头发霉/起雾/划痕：${prValue('prLensCondition', '无/待确认')}`];
+    if (type === 'tablet') return [...common, `内存：${prValue('prStorage')}`, `电池：${prValue('prBattery')}`, `外观：${prValue('prAppearance')}`, `账号退出：${prValue('prAccountExit')}`, `序列号：${prValue('prSerial')}`, `IMEI1：${prValue('prImei1', '无/待确认')}`, `IMEI2：${prValue('prImei2', '无/待确认')}`];
+    return [`型号：${prValue('prModel')}`, `内存：${prValue('prStorage')}`, `电池：${prValue('prBattery')}`, `序列号：${prValue('prSerial')}`, `IMEI1：${prValue('prImei1')}`, `IMEI2：${prValue('prImei2', '无/待确认')}`];
+}
+
 function practicalTemplates() {
     const a = prAmounts();
     const quoteText = a.quote ? prCompact(a.quote) : '[报价]';
     const approval = a.rate === 70 ? '\n70%特别申请：[填写批准结果/批准人]' : [55, 60, 65].includes(a.rate) ? `\n${a.rate}%适用规则：[填写确认结果]` : '';
+    const type = practicalDeviceType();
+    const summary = practicalDeviceSummaryLines().join('\n');
+    const qualityText = type === 'phone'
+        ? `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\nIMEI1：${prValue('prImei1')}\nIMEI2：${prValue('prImei2', '无/待确认')}\n报价：${quoteText}元\n机况聊天记录和图片：已发/待发\n鸭宝检测报告：已附/待附\n\n@通讯猫质检员 请查验`
+        : `${summary}\n报价：${quoteText}元\n机况聊天记录和图片：已发/待发\n\n@通讯猫质检员 请查验`;
+    const paymentSummary = type === 'phone' ? `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}` : `品类：${practicalDeviceNames[type]}\n型号：${prValue('prModel')}`;
+    const recordSummary = type === 'phone' ? `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}` : summary;
     return {
-        quality: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\nIMEI1：${prValue('prImei1')}\nIMEI2：${prValue('prImei2', '无/待确认')}\n报价：${quoteText}元\n机况聊天记录和图片：已发/待发\n鸭宝检测报告：已附/待附\n\n@通讯猫质检员 请查验`,
-        payment: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n报价：${quoteText}元\n预付款：${a.rate}%${approval}\n${quoteText} × ${a.rate}% = ${prAmountText(a.prepay)}元\n\n麻烦打款 @通讯猫`,
-        record: `回收人员：${prValue('prStaff', '林元伟')}\n型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\n顺丰单号：${prValue('prSf', '待填写')}\n预付款：${prAmountText(a.prepay)}元\n检测后无差异尾款：${prAmountText(a.balance)}元`,
-        balance: `设备到货检测无差异，请安排尾款。\n\n型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n总报价：${quoteText}元\n已付预付款：${prAmountText(a.prepay)}元\n应付尾款：${prAmountText(a.balance)}元\n顺丰单号：${prValue('prSf')}\n\n麻烦打款 @通讯猫`
+        collect: practicalCollectionScripts[type],
+        quality: qualityText,
+        payment: `${paymentSummary}\n报价：${quoteText}元\n预付款：${a.rate}%${approval}\n${quoteText} × ${a.rate}% = ${prAmountText(a.prepay)}元\n\n麻烦打款 @通讯猫`,
+        record: `回收人员：${prValue('prStaff', '林元伟')}\n${recordSummary}\n顺丰单号：${prValue('prSf', '待填写')}\n预付款：${prAmountText(a.prepay)}元\n检测后无差异尾款：${prAmountText(a.balance)}元`,
+        balance: `设备到货检测无差异，请安排尾款。\n\n${paymentSummary}\n总报价：${quoteText}元\n已付预付款：${prAmountText(a.prepay)}元\n应付尾款：${prAmountText(a.balance)}元\n顺丰单号：${prValue('prSf')}\n\n麻烦打款 @通讯猫`
     };
 }
 
 function renderPracticalOrder() {
+    renderPracticalDeviceFields();
     const a = prAmounts();
     document.getElementById('prTotalMoney').textContent = prMoney(a.quote);
     document.getElementById('prPrepayMoney').textContent = prMoney(a.prepay);
@@ -2228,6 +2430,20 @@ function renderPracticalOrder() {
     rateNote.className = 'psop-field-note' + (a.rate === 70 ? ' danger' : [55, 60, 65].includes(a.rate) ? ' warn' : '');
     rateNote.textContent = a.rate === 70 ? '70%必须先特别申请并获批' : [55, 60, 65].includes(a.rate) ? `${a.rate}%请按实际确认规则执行` : '常规订单按50%执行';
     document.getElementById('prTemplateOutput').textContent = practicalTemplates()[practicalTemplateType];
+}
+
+function renderPracticalPaymentGuard() {
+    const checks = [
+        { index: 6, label: '顺丰揽收已确认' },
+        { index: 7, label: '客户条款已确认' },
+        { index: 8, label: '质检员已查验' },
+        { index: 9, label: '身份验证已完成' }
+    ];
+    const ready = checks.every(item => practicalProgress.has(item.index));
+    const guard = document.getElementById('prPaymentGuard');
+    guard.classList.toggle('ready', ready);
+    document.getElementById('prPaymentGuardTitle').textContent = ready ? '可以申请预付款' : '暂不可申请打款';
+    document.getElementById('prPaymentGuardItems').innerHTML = checks.map(item => `<span class="psop-guard-item ${practicalProgress.has(item.index) ? 'done' : ''}">${practicalProgress.has(item.index) ? '✓' : '○'} ${item.label}</span>`).join('');
 }
 
 function renderPracticalScenarios(filter = 'all') {
@@ -2248,6 +2464,7 @@ function renderPracticalScenarios(filter = 'all') {
 
 function savePracticalProgress() {
     try { localStorage.setItem('txm_practical_progress', JSON.stringify([...practicalProgress])); } catch (e) {}
+    saveActivePracticalOrder(true);
 }
 
 function renderPracticalFlow() {
@@ -2258,6 +2475,7 @@ function renderPracticalFlow() {
     document.getElementById('practicalProgressText').textContent = `${count}/${practicalFlowData.length}`;
     document.getElementById('practicalProgressFill').style.width = `${count / practicalFlowData.length * 100}%`;
     document.getElementById('practicalNow').textContent = current === -1 ? '本单流程已完成，请确认资料归档' : `当前：第${current + 1}步 ${practicalFlowData[current].title} — ${practicalFlowData[current].desc}`;
+    renderPracticalPaymentGuard();
     container.querySelectorAll('[data-pr-flow]').forEach(btn => btn.addEventListener('click', () => {
         const index = Number(btn.dataset.prFlow);
         practicalProgress.has(index) ? practicalProgress.delete(index) : practicalProgress.add(index);
@@ -2277,12 +2495,25 @@ function openPracticalSop() {
 
 document.addEventListener('DOMContentLoaded', () => {
     renderPracticalScenarios();
-    renderPracticalFlow();
-    renderPracticalOrder();
+    initPracticalOrders();
     document.querySelectorAll('#section-practical input, #section-practical select').forEach(el => {
-        el.addEventListener('input', renderPracticalOrder);
-        el.addEventListener('change', renderPracticalOrder);
+        if (el.id === 'prOrderSelect') return;
+        const update = () => {
+            renderPracticalOrder();
+            saveActivePracticalOrder(true);
+        };
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
     });
+    document.getElementById('prOrderSelect').addEventListener('change', event => {
+        const nextOrderId = event.target.value;
+        saveActivePracticalOrder(true);
+        activePracticalOrderId = nextOrderId;
+        persistPracticalOrders();
+        applyPracticalOrder(practicalOrders.find(item => item.id === activePracticalOrderId));
+    });
+    document.getElementById('prNewOrder').addEventListener('click', createPracticalOrder);
+    document.getElementById('prSaveOrder').addEventListener('click', () => saveActivePracticalOrder(false));
     document.querySelectorAll('[data-pr-template]').forEach(btn => btn.addEventListener('click', () => {
         practicalTemplateType = btn.dataset.prTemplate;
         document.querySelectorAll('[data-pr-template]').forEach(b => b.classList.remove('active'));
@@ -2296,18 +2527,25 @@ document.addEventListener('DOMContentLoaded', () => {
         renderPracticalScenarios(btn.dataset.prFilter);
     }));
     document.getElementById('prLoadExample').addEventListener('click', () => {
+        document.getElementById('prDeviceType').value = 'phone';
         document.getElementById('prModel').value = '苹果17 Pro Max';
         document.getElementById('prStorage').value = '512G';
         document.getElementById('prQuote').value = '9300';
         document.getElementById('prRate').value = '70';
         renderPracticalOrder();
+        saveActivePracticalOrder(true);
         showToast('已载入70%特批示例');
     });
     document.getElementById('prClearOrder').addEventListener('click', () => {
-        ['prModel','prStorage','prBattery','prSerial','prImei1','prImei2','prSf','prQuote'].forEach(id => document.getElementById(id).value = '');
+        practicalOrderFieldIds.filter(id => !['prStaff','prDeviceType','prRate','prLaptopCondition'].includes(id)).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
         document.getElementById('prStaff').value = '林元伟';
         document.getElementById('prRate').value = '50';
+        document.getElementById('prLaptopCondition').value = '正常使用';
         renderPracticalOrder();
+        saveActivePracticalOrder(true);
         showToast('本单信息已清空');
     });
     document.getElementById('resetPracticalProgress').addEventListener('click', () => {
