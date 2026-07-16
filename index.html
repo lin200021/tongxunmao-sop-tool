@@ -350,7 +350,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hira
 <div class="psop-field"><label for="prImei2">IMEI2</label><input id="prImei2" placeholder="没有可写无"></div>
 <div class="psop-field"><label for="prSf">顺丰单号</label><input id="prSf" placeholder="预约后填写"></div>
 <div class="psop-field"><label for="prQuote">报价（元）</label><input id="prQuote" type="number" min="0" step="0.01" placeholder="如：9300"></div>
-<div class="psop-field"><label for="prRate">预付款比例</label><select id="prRate"><option value="50" selected>50%（常规）</option><option value="60">60%（部分订单）</option><option value="70">70%（特别申请）</option></select><div class="psop-field-note" id="prRateNote">常规订单按50%执行</div></div>
+<div class="psop-field"><label for="prRate">预付款比例</label><select id="prRate"><option value="50" selected>50%（常规）</option><option value="55">55%</option><option value="60">60%（部分订单）</option><option value="65">65%</option><option value="70">70%（特别申请）</option></select><div class="psop-field-note" id="prRateNote">常规订单按50%执行</div></div>
 </div>
 <div class="psop-actions"><button class="btn btn-secondary btn-sm" type="button" id="prLoadExample">载入9300元/70%示例</button><button class="btn btn-secondary btn-sm" type="button" id="prClearOrder">清空本单</button></div>
 </div>
@@ -2209,7 +2209,7 @@ function prAmountText(n) {
 function practicalTemplates() {
     const a = prAmounts();
     const quoteText = a.quote ? prCompact(a.quote) : '[报价]';
-    const approval = a.rate === 70 ? '\n70%特别申请：[填写批准结果/批准人]' : a.rate === 60 ? '\n60%适用规则：[填写确认结果]' : '';
+    const approval = a.rate === 70 ? '\n70%特别申请：[填写批准结果/批准人]' : [55, 60, 65].includes(a.rate) ? `\n${a.rate}%适用规则：[填写确认结果]` : '';
     return {
         quality: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n电池：${prValue('prBattery')}\n序列号：${prValue('prSerial')}\nIMEI1：${prValue('prImei1')}\nIMEI2：${prValue('prImei2', '无/待确认')}\n报价：${quoteText}元\n机况聊天记录和图片：已发/待发\n鸭宝检测报告：已附/待附\n\n@通讯猫质检员 请查验`,
         payment: `型号：${prValue('prModel')}\n内存：${prValue('prStorage')}\n报价：${quoteText}元\n预付款：${a.rate}%${approval}\n${quoteText} × ${a.rate}% = ${prAmountText(a.prepay)}元\n\n麻烦打款 @通讯猫`,
@@ -2225,8 +2225,8 @@ function renderPracticalOrder() {
     document.getElementById('prBalanceMoney').textContent = prMoney(a.balance);
     document.getElementById('prFormula').textContent = a.quote ? `${prCompact(a.quote)} × ${a.rate}% = ${prCompact(a.prepay)}元；尾款 ${prCompact(a.balance)}元` : `报价 × ${a.rate}% = 预付款；报价 − 预付款 = 尾款`;
     const rateNote = document.getElementById('prRateNote');
-    rateNote.className = 'psop-field-note' + (a.rate === 70 ? ' danger' : a.rate === 60 ? ' warn' : '');
-    rateNote.textContent = a.rate === 70 ? '70%必须先特别申请并获批' : a.rate === 60 ? '仅限符合规则的部分订单' : '常规订单按50%执行';
+    rateNote.className = 'psop-field-note' + (a.rate === 70 ? ' danger' : [55, 60, 65].includes(a.rate) ? ' warn' : '');
+    rateNote.textContent = a.rate === 70 ? '70%必须先特别申请并获批' : [55, 60, 65].includes(a.rate) ? `${a.rate}%请按实际确认规则执行` : '常规订单按50%执行';
     document.getElementById('prTemplateOutput').textContent = practicalTemplates()[practicalTemplateType];
 }
 
